@@ -2,9 +2,11 @@
 import http from "node:http";
 import app from "./src/app.js";
 import "./src/config/db.js";
+import { iniciarServidorSocket } from "./src/socket/index.js";
 
 // Server creation
 const server = http.createServer(app);
+iniciarServidorSocket(server);
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT);
