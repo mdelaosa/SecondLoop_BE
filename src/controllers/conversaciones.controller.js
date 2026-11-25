@@ -1,5 +1,7 @@
 import { obtenerConversaciones, obtenerConversacionPorId, obtenerConversacionPorArticuloYComprador, obtenerVendedorArticulo, insertarConversacion } from '../models/conversaciones.model.js';
 import { obtenerMensajes, marcarMensajesLeidos, obtenerMensajePorId, insertarMensaje } from '../models/mensajes.model.js';
+import { obtenerIo } from '../socket/index.js';
+import { EVENTOS } from '../socket/eventos.js';
 
 /**
  * Obtiene las conversaciones en las que participa el usuario autenticado.
@@ -83,6 +85,18 @@ const enviarMensaje = async (req, res) => {
 
     const id = await insertarMensaje({ mensaje, conversacion_id: req.conversacion.id, emisor_id: req.usuario.id });
     const mensajeCreado = await obtenerMensajePorId(id);
+
+    const { comprador_id, vendedor_id } = req.conversacion;
+    const otroParticipanteId = req.usuario.id === comprador_id ? vendedor_id : comprador_id;
+
+    // El mensaje ya está guardado: si el socket falla, la respuesta debe seguir siendo la misma.
+    try {
+        const io = obtenerIo();
+        io.to(`conversacion:${req.conversacion.id}`).emit(EVENTOS.MENSAJE, mensajeCreado);
+        io.to(`usuario:${otroParticipanteId}`).emit(EVENTOS.MENSAJE, mensajeCreado);
+    } catch (error) {
+        console.error(error.message);
+    }
 
     res.status(201).json({ message: 'Mensaje enviado correctamente', mensaje: mensajeCreado });
 }
