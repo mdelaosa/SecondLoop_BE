@@ -180,7 +180,7 @@ COLLATE = utf8mb4_unicode_ci;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `second_loop_db`.`mensajes` (
   `id` INT NOT NULL AUTO_INCREMENT,
-  `mensaje` VARCHAR(255) NOT NULL,
+  `mensaje` TEXT NOT NULL,
   `enviado_en` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `leido_en` DATETIME NULL DEFAULT NULL,
   `conversacion_id` INT NOT NULL,
@@ -189,6 +189,8 @@ CREATE TABLE IF NOT EXISTS `second_loop_db`.`mensajes` (
   UNIQUE INDEX `id_UNIQUE` (`id` ASC) VISIBLE,
   INDEX `fk_mensajes_conversaciones1_idx` (`conversacion_id` ASC) VISIBLE,
   INDEX `fk_mensajes_usuarios1_idx` (`emisor_id` ASC) VISIBLE,
+  INDEX `mensajes_conversacion_enviado_idx` (`conversacion_id` ASC, `enviado_en` ASC) VISIBLE,
+  INDEX `mensajes_conversacion_emisor_leido_idx` (`conversacion_id` ASC, `emisor_id` ASC, `leido_en` ASC) VISIBLE,
   CONSTRAINT `fk_mensajes_conversaciones1`
     FOREIGN KEY (`conversacion_id`)
     REFERENCES `second_loop_db`.`conversaciones` (`id`)
@@ -283,6 +285,7 @@ CREATE TABLE IF NOT EXISTS `second_loop_db`.`notificaciones` (
   PRIMARY KEY (`id`),
   UNIQUE INDEX `id_UNIQUE` (`id` ASC) VISIBLE,
   INDEX `fk_notificaciones_usuarios1_idx` (`usuario_id` ASC) VISIBLE,
+  INDEX `notificaciones_usuario_leido_idx` (`usuario_id` ASC, `leido_en` ASC) VISIBLE,
   CONSTRAINT `fk_notificaciones_usuarios1`
     FOREIGN KEY (`usuario_id`)
     REFERENCES `second_loop_db`.`usuarios` (`id`)
@@ -320,6 +323,45 @@ CREATE TABLE IF NOT EXISTS `second_loop_db`.`valoraciones` (
 ENGINE = InnoDB
 DEFAULT CHARACTER SET = utf8mb4
 COLLATE = utf8mb4_unicode_ci;
+
+
+-- -----------------------------------------------------
+-- Ajustes sobre una base de datos ya creada
+-- -----------------------------------------------------
+-- Los CREATE TABLE de arriba no tocan nada que ya exista, así que lo que cambia va aquí.
+
+ALTER TABLE `second_loop_db`.`mensajes`
+  MODIFY COLUMN `mensaje` TEXT NOT NULL;
+
+SET @sql = IF((SELECT COUNT(*) FROM `information_schema`.`STATISTICS`
+  WHERE `TABLE_SCHEMA` = 'second_loop_db'
+    AND `TABLE_NAME` = 'mensajes'
+    AND `INDEX_NAME` = 'mensajes_conversacion_enviado_idx') = 0,
+  'ALTER TABLE `second_loop_db`.`mensajes` ADD INDEX `mensajes_conversacion_enviado_idx` (`conversacion_id` ASC, `enviado_en` ASC) VISIBLE',
+  'SELECT 1');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+SET @sql = IF((SELECT COUNT(*) FROM `information_schema`.`STATISTICS`
+  WHERE `TABLE_SCHEMA` = 'second_loop_db'
+    AND `TABLE_NAME` = 'mensajes'
+    AND `INDEX_NAME` = 'mensajes_conversacion_emisor_leido_idx') = 0,
+  'ALTER TABLE `second_loop_db`.`mensajes` ADD INDEX `mensajes_conversacion_emisor_leido_idx` (`conversacion_id` ASC, `emisor_id` ASC, `leido_en` ASC) VISIBLE',
+  'SELECT 1');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+SET @sql = IF((SELECT COUNT(*) FROM `information_schema`.`STATISTICS`
+  WHERE `TABLE_SCHEMA` = 'second_loop_db'
+    AND `TABLE_NAME` = 'notificaciones'
+    AND `INDEX_NAME` = 'notificaciones_usuario_leido_idx') = 0,
+  'ALTER TABLE `second_loop_db`.`notificaciones` ADD INDEX `notificaciones_usuario_leido_idx` (`usuario_id` ASC, `leido_en` ASC) VISIBLE',
+  'SELECT 1');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
 
 
 SET SQL_MODE=@OLD_SQL_MODE;
