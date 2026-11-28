@@ -43,7 +43,7 @@ Authorization: {{token}}
 GET {{baseUrl}}/api/articulos
 
 ### GET - Filtrar artículos publicados (Público - por titulo, descripcion, género, talla, marca, estado de conservación, precio, CP, localizacion)
-GET {{baseUrl}}/api/articulos?titulo=Camiseta&descripcion=training&genero=M&marca=Adidas&talla=S&estado_conservacion=NUEVO&precio=19&codigo_postal=28001&localizacion=madrid
+GET {{baseUrl}}/api/articulos?q=camiseta&genero=M&talla=S&estado_conservacion=NUEVO&localizacion=madrid
 
 ### GET - Detalle de un artículo concreto por ID (Público)
 GET {{baseUrl}}/api/articulos/5

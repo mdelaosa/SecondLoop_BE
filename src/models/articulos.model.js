@@ -16,14 +16,10 @@ const selectAll = async (filtros = {}) => {
     `;
     const params = [];
 
-    if (filtros.titulo) {
-        sql += ' AND a.titulo LIKE ?';
-        params.push(`%${filtros.titulo}%`);
-    }
-
-    if (filtros.descripcion) {
-        sql += ' AND a.descripcion LIKE ?';
-        params.push(`%${filtros.descripcion}%`);
+    if (filtros.q) {
+        console.log(filtros.q);
+        sql += ' AND MATCH(a.titulo, a.descripcion) AGAINST(? IN BOOLEAN MODE)';
+        params.push(filtros.q.trim());
     }
 
     if (filtros.categoria_id) {
