@@ -145,11 +145,19 @@ const validarEstadoArticulo = (req, res, next) => {
 // Valida que el campo imagenes sea un array con al menos una URL válida
 
 const validarFotos = (req, res, next) => {
+    // Si son archivos físicos procesados por Multer (FormData)
+    if (req.files && req.files.length > 0) {
+        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        req.listaUrls = req.files.map((file) => `${baseUrl}/images/${file.filename}`);
+        return next();
+    }
+
+    // Si son URLs en formato JSON
     const { imagenes } = req.body || {};
 
     if (!Array.isArray(imagenes)) {
         return res.status(400).json({
-            message: 'El campo imagenes debe ser un array.'
+            message: 'Debes adjuntar al menos una imagen o enviar un array de URLs en "imagenes".'
         });
     }
 
@@ -157,12 +165,13 @@ const validarFotos = (req, res, next) => {
 
     if (listaUrls.length === 0) {
         return res.status(400).json({
-            message: 'Debes enviar al menos una URL válida dentro del array "imagenes".'
+            message: 'Debes enviar al menos una imagen válida.'
         });
     }
 
     req.listaUrls = listaUrls;
     next();
 };
+
 
 export { checkId, checkPropietario, checkPropietarioAdminMod, validarArticulo, validarEstadoArticulo, validarFotos };
