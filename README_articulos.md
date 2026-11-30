@@ -57,7 +57,8 @@
 - **Method:** `GET`
 - **URL:** `/api/articulos`
 - **Headers:** No requiere *(Público)*
-- **Query Params opcionales:** `?titulo=`, `?descripcion=`, `?precio=`, `?talla=`, `?genero=`, `?marca=`, `?estado_conservacion=`, `?codigo_postal=`, `?localizacion=`, `?categoria_id=`.
+- **Query Params opcionales:** `?q=`, `?precio=`, `?talla=`, `?genero=`, `?marca=`, `?estado_conservacion=`, `?codigo_postal=`, `?localizacion=`, `?categoria_id=`.
+- **?q=:** Se le pasa una o más palabras para que haga una búsqueda por los campos título y descripción
 - **Body:** Ninguno
 - **Response (`200 OK`):** Array de objetos con los artículos en estado `PUBLICADO` de vendedores activos.
 
@@ -90,7 +91,7 @@
     "genero": "UNISEX",
     "estado_conservacion": "COMO_NUEVO",
     "categoria_id": 1,
-    "imagenes": ["https://ejemplo.com"]
+    "imagenes": ["https://ejemplo.com/imagen1.jpg"]
   }
   ```
   *(El campo `imagenes` es opcional en la creación).*

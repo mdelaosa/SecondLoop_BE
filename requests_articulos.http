@@ -1,6 +1,6 @@
 // Requests to test the API from VS Code (REST Client extension)
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzk1ODE3MjU4LCJleHAiOjE3OTU4MjA4NTh9.OywCc9j97Yfva41X28qVuNzWgFxNZNsDzKa-1Qfpv74
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzk2MDU2NDA0LCJleHAiOjE3OTYwNjAwMDR9.chJKx7EIS7ymP4Es4mA9fej6J15aITLi1P-AJj93FW4
 
 ### ==========================================
 ### CATEGORIAS
@@ -53,10 +53,10 @@ GET {{baseUrl}}/api/articulos/propios
 Authorization: {{token}}
 
 ### GET - Filtrar artículos propios por estado (BORRADOR, PUBLICADO, VENDIDO, EN_REVISION, RETIRADO) (Privado - Propietario) 
-GET {{baseUrl}}/api/articulos/propios?estado=PUBLICADOS
+GET {{baseUrl}}/api/articulos/propios?estado=PUBLICADO
 Authorization: {{token}}
 
-### POST Crear un nuevo artículo con fotos iniciales (Privado - JWT)
+### POST Crear un nuevo artículo con fotos iniciales en URLs (Privado - JWT)
 POST {{baseUrl}}/api/articulos
 Authorization: {{token}}
 Content-Type: application/json
@@ -73,6 +73,46 @@ Content-Type: application/json
         "https://unsplash.com"
     ]
 }
+
+### POST Crear un nuevo artículo subiendo fotos reales con Multer (Privado - JWT)
+POST {{baseUrl}}/api/articulos
+Authorization: {{token}}
+Content-Type: multipart/form-data; boundary=----BoundaryMulter
+
+------BoundaryMulter
+Content-Disposition: form-data; name="titulo"
+
+Cazadora vaquera vintage con foto real
+------BoundaryMulter
+Content-Disposition: form-data; name="descripcion"
+
+Cazadora vaquera azul clásico, apenas usada dos veces.
+------BoundaryMulter
+Content-Disposition: form-data; name="precio"
+
+25.50
+------BoundaryMulter
+Content-Disposition: form-data; name="talla"
+
+M
+------BoundaryMulter
+Content-Disposition: form-data; name="genero"
+
+UNISEX
+------BoundaryMulter
+Content-Disposition: form-data; name="estado_conservacion"
+
+COMO_NUEVO
+------BoundaryMulter
+Content-Disposition: form-data; name="categoria_id"
+
+1
+------BoundaryMulter
+Content-Disposition: form-data; name="imagenes"; filename="foto1.jpg"
+Content-Type: image/jpeg
+
+< ./foto1.jpg
+------BoundaryMulter--
 
 ### PUT Editar los datos de un artículo (Privado - Propietario)
 PUT {{baseUrl}}/api/articulos/10
@@ -108,9 +148,9 @@ Authorization: {{token}}
 ### FOTOS DE ARTICULOS
 ### ==========================================
 
-### POST Añadir una o varias fotos a un artículo existente (Privado - Propietario)
-POST {{baseUrl}}/api/articulos/29/fotos
-Authorization: {{token}}
+### POST Añadir las URLs de una o varias fotos a un artículo existente (Privado - Propietario)
+POST {{baseUrl}}/api/articulos/21/fotos
+Authorization: {{token}}                                                                                                                
 Content-Type: application/json
 
 {
@@ -119,6 +159,23 @@ Content-Type: application/json
         "https://unsplash.com"
     ]
 }
+
+### POST Subir varias fotos reales a un artículo existente (Multer - FormData) (Privado - Propietario)
+POST {{baseUrl}}/api/articulos/21/fotos
+Authorization: {{token}}
+Content-Type: multipart/form-data; boundary=----BoundaryMulter
+
+------BoundaryMulter
+Content-Disposition: form-data; name="imagenes"; filename="foto1.jpg"
+Content-Type: image/jpeg
+
+< ./foto1.jpg
+------BoundaryMulter
+Content-Disposition: form-data; name="imagenes"; filename="foto2.jpg"
+Content-Type: image/jpeg
+
+< ./foto2.jpg
+------BoundaryMulter--
 
 ### DELETE Eliminar una foto concreta de un artículo (Privado - Propietario)
 DELETE {{baseUrl}}/api/articulos/29/fotos/36

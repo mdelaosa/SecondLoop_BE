@@ -15,7 +15,7 @@ const getById = async (req, res) => {
 };
 
 const create = async (req, res, next) => {
-    const { imagenes } = req.body;
+    const { imagenes } = req.body || {};
 
     try {
         const result = await insert({
@@ -24,23 +24,28 @@ const create = async (req, res, next) => {
         });
 
         const nuevoId = result.insertId;
+        let urlsValidas = [];
 
-        if (Array.isArray(imagenes) && imagenes.length > 0) {
-            const urlsValidas = imagenes.filter((url) => typeof url === 'string' && url.trim().length > 0);
-            if (urlsValidas.length > 0) {
-                await insertFotos(nuevoId, urlsValidas);
-            }
+        // Si vienen archivos subidos con Multer
+        if (req.files && req.files.length > 0) {
+            const baseUrl = `${req.protocol}://${req.get('host')}`;
+            urlsValidas = req.files.map((file) => `${baseUrl}/images/${file.filename}`);
+        } else if (Array.isArray(imagenes)) {
+            // Si vienen URLs en JSON
+            urlsValidas = imagenes.filter((url) => typeof url === 'string' && url.trim().length > 0);
+        }
+
+        if (urlsValidas.length > 0) {
+            await insertFotos(nuevoId, urlsValidas);
         }
 
         const articuloCreado = await selectById(nuevoId);
         return res.status(201).json(articuloCreado);
     } catch (error) {
-        if (error.code === 'ER_NO_REFERENCED_ROW_2') {
-            return res.status(400).json({ message: 'La categoría indicada no existe.' });
-        }
         next(error);
     }
 };
+
 
 const getPropios = async (req, res, next) => {
     const { estado } = req.query;
