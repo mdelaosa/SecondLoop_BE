@@ -61,15 +61,37 @@ const marcarNotificacionesLeidas = async (usuario_id) => {
  * @param {string} datos.titulo - Título corto que se muestra en la campanita.
  * @param {string} datos.mensaje - Texto de la notificación.
  * @param {number|string} datos.usuario_id - Identificador del destinatario.
+ * @param {string|null} [datos.tipo] - De qué avisa, para que el cliente sepa a dónde llevar al usuario.
+ * @param {number|null} [datos.referencia_id] - Identificador de aquello de lo que avisa (la conversación, por ejemplo).
  * @returns {Promise<number>} Identificador de la notificación creada.
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
-const insertarNotificacion = async ({ titulo, mensaje, usuario_id }) => {
+const insertarNotificacion = async ({ titulo, mensaje, usuario_id, tipo = null, referencia_id = null }) => {
     const [result] = await db.execute(
-        'INSERT INTO notificaciones (titulo, mensaje, usuario_id) VALUES (?, ?, ?)',
-        [titulo, mensaje, usuario_id]
+        'INSERT INTO notificaciones (titulo, mensaje, usuario_id, tipo, referencia_id) VALUES (?, ?, ?, ?, ?)',
+        [titulo, mensaje, usuario_id, tipo, referencia_id]
     );
     return result.insertId;
 }
 
-export { obtenerNotificaciones, obtenerNotificacionPorId, marcarNotificacionLeida, marcarNotificacionesLeidas, insertarNotificacion }
+/**
+ * Marca como leídas las notificaciones de una conversación.
+ *
+ * Abrir un hilo marca los mensajes como leídos, pero la campanita llevaba otra cuenta: sin
+ * esto, el contador seguía sumando avisos de una conversación que el usuario ya estaba mirando.
+ *
+ * @param {number|string} usuario_id - Destinatario de las notificaciones.
+ * @param {number|string} conversacion_id - Conversación recién abierta.
+ * @returns {Promise<number>} Cantidad de notificaciones marcadas.
+ * @throws {Error} Si ocurre un error al ejecutar la consulta.
+ */
+const marcarNotificacionesDeConversacionLeidas = async (usuario_id, conversacion_id) => {
+    const [result] = await db.execute(
+        `UPDATE notificaciones SET leido_en = NOW()
+        WHERE usuario_id = ? AND tipo = 'MENSAJE' AND referencia_id = ? AND leido_en IS NULL`,
+        [usuario_id, conversacion_id]
+    );
+    return result.affectedRows;
+}
+
+export { obtenerNotificaciones, obtenerNotificacionPorId, marcarNotificacionLeida, marcarNotificacionesLeidas, insertarNotificacion, marcarNotificacionesDeConversacionLeidas }

@@ -282,10 +282,13 @@ CREATE TABLE IF NOT EXISTS `second_loop_db`.`notificaciones` (
   `creado_en` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `leido_en` DATETIME NULL DEFAULT NULL,
   `usuario_id` INT NOT NULL,
+  `tipo` VARCHAR(30) NULL DEFAULT NULL,
+  `referencia_id` INT NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE INDEX `id_UNIQUE` (`id` ASC) VISIBLE,
   INDEX `fk_notificaciones_usuarios1_idx` (`usuario_id` ASC) VISIBLE,
   INDEX `notificaciones_usuario_leido_idx` (`usuario_id` ASC, `leido_en` ASC) VISIBLE,
+  INDEX `notificaciones_usuario_referencia_idx` (`usuario_id` ASC, `tipo` ASC, `referencia_id` ASC) VISIBLE,
   CONSTRAINT `fk_notificaciones_usuarios1`
     FOREIGN KEY (`usuario_id`)
     REFERENCES `second_loop_db`.`usuarios` (`id`)
@@ -332,6 +335,37 @@ COLLATE = utf8mb4_unicode_ci;
 
 ALTER TABLE `second_loop_db`.`mensajes`
   MODIFY COLUMN `mensaje` TEXT NOT NULL;
+
+-- Cada notificación dice de qué avisa, para que el cliente sepa a dónde llevar al usuario.
+SET @sql = IF((SELECT COUNT(*) FROM `information_schema`.`COLUMNS`
+  WHERE `TABLE_SCHEMA` = 'second_loop_db'
+    AND `TABLE_NAME` = 'notificaciones'
+    AND `COLUMN_NAME` = 'tipo') = 0,
+  'ALTER TABLE `second_loop_db`.`notificaciones` ADD COLUMN `tipo` VARCHAR(30) NULL DEFAULT NULL',
+  'SELECT 1');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+SET @sql = IF((SELECT COUNT(*) FROM `information_schema`.`COLUMNS`
+  WHERE `TABLE_SCHEMA` = 'second_loop_db'
+    AND `TABLE_NAME` = 'notificaciones'
+    AND `COLUMN_NAME` = 'referencia_id') = 0,
+  'ALTER TABLE `second_loop_db`.`notificaciones` ADD COLUMN `referencia_id` INT NULL DEFAULT NULL',
+  'SELECT 1');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
+
+SET @sql = IF((SELECT COUNT(*) FROM `information_schema`.`STATISTICS`
+  WHERE `TABLE_SCHEMA` = 'second_loop_db'
+    AND `TABLE_NAME` = 'notificaciones'
+    AND `INDEX_NAME` = 'notificaciones_usuario_referencia_idx') = 0,
+  'ALTER TABLE `second_loop_db`.`notificaciones` ADD INDEX `notificaciones_usuario_referencia_idx` (`usuario_id` ASC, `tipo` ASC, `referencia_id` ASC) VISIBLE',
+  'SELECT 1');
+PREPARE stmt FROM @sql;
+EXECUTE stmt;
+DEALLOCATE PREPARE stmt;
 
 SET @sql = IF((SELECT COUNT(*) FROM `information_schema`.`STATISTICS`
   WHERE `TABLE_SCHEMA` = 'second_loop_db'

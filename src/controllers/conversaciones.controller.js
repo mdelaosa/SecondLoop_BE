@@ -1,6 +1,6 @@
 import { obtenerConversaciones, obtenerConversacionPorId, obtenerConversacionPorArticuloYComprador, obtenerVendedorArticulo, insertarConversacion } from '../models/conversaciones.model.js';
 import { obtenerMensajes, marcarMensajesLeidos, obtenerMensajePorId, insertarMensaje } from '../models/mensajes.model.js';
-import { insertarNotificacion } from '../models/notificaciones.model.js';
+import { insertarNotificacion, marcarNotificacionesDeConversacionLeidas } from '../models/notificaciones.model.js';
 import { obtenerIo } from '../socket/index.js';
 import { EVENTOS } from '../socket/eventos.js';
 
@@ -65,6 +65,7 @@ const iniciarConversacion = async (req, res) => {
 const obtenerMensajesConversacion = async (req, res) => {
     const { id } = req.conversacion;
     await marcarMensajesLeidos(id, req.usuario.id);
+    await marcarNotificacionesDeConversacionLeidas(req.usuario.id, id);
     const mensajes = await obtenerMensajes(id);
     res.json({ message: 'Mensajes obtenidos correctamente', mensajes });
 }
@@ -95,7 +96,9 @@ const enviarMensaje = async (req, res) => {
         await insertarNotificacion({
             titulo: 'Nuevo mensaje',
             mensaje: `${req.usuario.username} te escribió`,
-            usuario_id: otroParticipanteId
+            usuario_id: otroParticipanteId,
+            tipo: 'MENSAJE',
+            referencia_id: req.conversacion.id
         });
 
         const io = obtenerIo();
