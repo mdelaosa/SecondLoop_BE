@@ -3,19 +3,29 @@ import db from '../config/db.js';
 /**
  * Obtiene las conversaciones en las que participa un usuario.
  *
+ * La bandeja necesita mostrar de qué prenda se habla y con quién, así que la consulta trae
+ * el título del artículo y el nombre público del otro participante: sin eso la pantalla solo
+ * podía escribir identificadores.
+ *
  * @param {number|string} id - Identificador del usuario que consulta.
  * @returns {Promise<Object[]>} Conversaciones del usuario, de la más reciente a la más antigua.
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerConversaciones = async (id) => {
     const [result] = await db.execute(
-        `SELECT c.id, c.creado_en, c.articulo_id, c.comprador_id, c.vendedor_id, MAX(m.enviado_en) AS ultimo_mensaje_en
+        `SELECT c.id, c.creado_en, c.articulo_id, c.comprador_id, c.vendedor_id,
+            a.titulo AS articulo_titulo,
+            IF(c.comprador_id = ?, vendedor.username, comprador.username) AS interlocutor_username,
+            MAX(m.enviado_en) AS ultimo_mensaje_en
         FROM conversaciones c
+        JOIN articulos a ON a.id = c.articulo_id
+        JOIN usuarios vendedor ON vendedor.id = c.vendedor_id
+        JOIN usuarios comprador ON comprador.id = c.comprador_id
         LEFT JOIN mensajes m ON m.conversacion_id = c.id
         WHERE c.comprador_id = ? OR c.vendedor_id = ?
-        GROUP BY c.id
+        GROUP BY c.id, c.creado_en, c.articulo_id, c.comprador_id, c.vendedor_id, a.titulo, interlocutor_username
         ORDER BY ultimo_mensaje_en DESC, c.creado_en DESC`,
-        [id, id]
+        [id, id, id]
     );
     return result;
 }
