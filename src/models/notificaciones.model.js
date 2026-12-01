@@ -51,4 +51,25 @@ const marcarNotificacionesLeidas = async (usuario_id) => {
 }
 
 
-export { obtenerNotificaciones, obtenerNotificacionPorId, marcarNotificacionLeida, marcarNotificacionesLeidas }
+/**
+ * Crea una notificación para un usuario.
+ *
+ * Es lo que alimenta el contador de la campanita: el aviso de un mensaje nuevo no se deduce
+ * del mensaje, se guarda acá para que el destinatario lo vea aunque no esté mirando el hilo.
+ *
+ * @param {Object} datos - Datos de la notificación.
+ * @param {string} datos.titulo - Título corto que se muestra en la campanita.
+ * @param {string} datos.mensaje - Texto de la notificación.
+ * @param {number|string} datos.usuario_id - Identificador del destinatario.
+ * @returns {Promise<number>} Identificador de la notificación creada.
+ * @throws {Error} Si ocurre un error al ejecutar la consulta.
+ */
+const insertarNotificacion = async ({ titulo, mensaje, usuario_id }) => {
+    const [result] = await db.execute(
+        'INSERT INTO notificaciones (titulo, mensaje, usuario_id) VALUES (?, ?, ?)',
+        [titulo, mensaje, usuario_id]
+    );
+    return result.insertId;
+}
+
+export { obtenerNotificaciones, obtenerNotificacionPorId, marcarNotificacionLeida, marcarNotificacionesLeidas, insertarNotificacion }

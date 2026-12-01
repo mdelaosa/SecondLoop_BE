@@ -1,5 +1,6 @@
 import { obtenerConversaciones, obtenerConversacionPorId, obtenerConversacionPorArticuloYComprador, obtenerVendedorArticulo, insertarConversacion } from '../models/conversaciones.model.js';
 import { obtenerMensajes, marcarMensajesLeidos, obtenerMensajePorId, insertarMensaje } from '../models/mensajes.model.js';
+import { insertarNotificacion } from '../models/notificaciones.model.js';
 import { obtenerIo } from '../socket/index.js';
 import { EVENTOS } from '../socket/eventos.js';
 
@@ -89,8 +90,14 @@ const enviarMensaje = async (req, res) => {
     const { comprador_id, vendedor_id } = req.conversacion;
     const otroParticipanteId = req.usuario.id === comprador_id ? vendedor_id : comprador_id;
 
-    // El mensaje ya está guardado: si el socket falla, la respuesta debe seguir siendo la misma.
+    // El mensaje ya está guardado: si el aviso o el socket fallan, la respuesta debe seguir siendo la misma.
     try {
+        await insertarNotificacion({
+            titulo: 'Nuevo mensaje',
+            mensaje: `${req.usuario.username} te escribió`,
+            usuario_id: otroParticipanteId
+        });
+
         const io = obtenerIo();
         io.to(`conversacion:${req.conversacion.id}`).emit(EVENTOS.MENSAJE, mensajeCreado);
         io.to(`usuario:${otroParticipanteId}`).emit(EVENTOS.MENSAJE, mensajeCreado);
