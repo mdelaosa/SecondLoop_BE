@@ -1,6 +1,6 @@
 // Requests to test the API from VS Code (REST Client extension)
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzk1MjMwNTkwLCJleHAiOjE3OTUyMzQxOTB9.Wv6_d__tHv2NlQAt1kJJQQfV_-8KYHvG5L_V79FjT_w
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzk2MDUyMDE4LCJleHAiOjE3OTYwNTU2MTh9.SCMKEsqopS5VnNSsOXj13k3yWU19naciJ5rSfPIb5pg
 
 ### POST Registrar usuario
 POST {{baseUrl}}/api/auth/registro
