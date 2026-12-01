@@ -20,7 +20,7 @@ const registro = async (req, res) => {
         res.status(201).json({ message: 'Usuario registrado correctamente', usuario});
     } catch (error) {
         if (error.code === 'ER_DUP_ENTRY') {
-            return res.status(400).json({ message: 'El email ya esta registrado' });
+            return res.status(400).json({ message: 'El username/email ya esta registrado' });
         }
         throw new Error( error.message );
     }
