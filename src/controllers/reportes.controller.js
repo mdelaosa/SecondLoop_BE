@@ -8,7 +8,7 @@ const publicarReporte = async (req, res) => {
 }
 
 const obtenerReportes = async (req, res) => {
-    const reportes = await obtenerReportesPorEstado()
+    const reportes = await obtenerReportesPorEstado(req.query)
     res.json({message: 'Reportes obtenidos', reportes})
 }
 

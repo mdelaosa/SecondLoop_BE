@@ -11,8 +11,16 @@ const obtenerReportePorId = async(id) => {
     return result[0]
 }
 
-const obtenerReportesPorEstado = async() => {
-    const [result] = await db.execute('SELECT * FROM reportes');
+const obtenerReportesPorEstado = async(filtros = {}) => {
+    let query = 'SELECT * FROM reportes WHERE 1=1';
+    const params = [];
+
+    if (filtros.estado) {
+        query += ' AND estado = ?';
+        params.push(filtros.estado);
+    }
+
+    const [result] = await db.execute(query, params);
     if (result.length === 0 ) return null;
     return result
 }
