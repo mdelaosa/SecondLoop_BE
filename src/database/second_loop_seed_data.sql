@@ -23,11 +23,11 @@ INSERT INTO categorias (nombre) VALUES
 INSERT INTO usuarios
 (nombre, apellidos, username, email, password, rol, foto, localizacion, codigo_postal)
 VALUES
-('Laura','Sanchez','lauras','admin@secondloop.com','123456','ADMINISTRADOR','laura.jpg','Madrid','28001'),
-('Carlos','Ruiz','carlosr','moderador@secondloop.com','123456','MODERADOR','carlos.jpg','Valencia','46001'),
-('Juan','Perez','juanp','juan@email.com','123456','USUARIO','juan.jpg','Barcelona','08001'),
-('Ana','Martin','anam','ana@email.com','123456','USUARIO','ana.jpg','Sevilla','41001'),
-('Pedro','Garcia','pedrog','pedro@email.com','123456','USUARIO','pedro.jpg','Bilbao','48001'),
+('Laura','Sanchez','lauras','admin@secondloop.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','ADMINISTRADOR','laura.jpg','Madrid','28001'),
+('Carlos','Ruiz','carlosr','moderador@secondloop.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','MODERADOR','carlos.jpg','Valencia','46001'),
+('Juan','Perez','juanp','juan@email.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','USUARIO','juan.jpg','Barcelona','08001'),
+('Ana','Martin','anam','ana@email.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','USUARIO','ana.jpg','Sevilla','41001'),
+('Pedro','Garcia','pedrog','pedro@email.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','USUARIO','pedro.jpg','Bilbao','48001'),
 ('Admin','Garcia','adming','admin@email.com','$2b$10$pmyfIPJVy02yBym02lrvEeFKKG/jRCAyplacsOFIsfYwCRHo8hsCm','ADMINISTRADOR','admin.jpg','Madrid','28001');
 
 -- =====================================================
