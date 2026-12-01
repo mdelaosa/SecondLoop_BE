@@ -65,7 +65,21 @@ const iniciarConversacion = async (req, res) => {
 const obtenerMensajesConversacion = async (req, res) => {
     const { id } = req.conversacion;
     await marcarMensajesLeidos(id, req.usuario.id);
-    await marcarNotificacionesDeConversacionLeidas(req.usuario.id, id);
+
+    // Leer el hilo no puede depender de la campanita: si el aviso falla, los mensajes se
+    // devuelven igual.
+    try {
+        const notificacionesMarcadas = await marcarNotificacionesDeConversacionLeidas(req.usuario.id, id);
+
+        // El cliente ya tiene la campanita cargada: si no le avisamos, el contador sigue
+        // mostrando avisos que el servidor acaba de marcar como leídos.
+        if (notificacionesMarcadas > 0) {
+            obtenerIo().to(`usuario:${req.usuario.id}`).emit(EVENTOS.NOTIFICACIONES_LEIDAS);
+        }
+    } catch (error) {
+        console.error(error.message);
+    }
+
     const mensajes = await obtenerMensajes(id);
     res.json({ message: 'Mensajes obtenidos correctamente', mensajes });
 }
