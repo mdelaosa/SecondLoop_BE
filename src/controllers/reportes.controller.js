@@ -1,4 +1,4 @@
-import { crearReporte, obtenerReportePorId, obtenerReportesPorEstado } from "../models/reportes.model.js";
+import { crearReporte, obtenerReportePorId, obtenerReportesPorEstado, cambiarEstadoReportePorId } from "../models/reportes.model.js";
 
 const publicarReporte = async (req, res) => {
     const { motivo, detalle, usuario_reportado_id, articulo_id } = req.body;
@@ -12,4 +12,11 @@ const obtenerReportes = async (req, res) => {
     res.json({message: 'Reportes obtenidos', reportes})
 }
 
-export { publicarReporte, obtenerReportes }
+const cambiarEstadoReporte = async (req, res) => {
+    const { id, estado } = req.params;
+    await cambiarEstadoReportePorId(id, estado);
+    const reporte = await obtenerReportePorId(id);
+    res.json({message: 'Estado del reporte actualizado correctamente', reporte});
+}
+
+export { publicarReporte, obtenerReportes, cambiarEstadoReporte }

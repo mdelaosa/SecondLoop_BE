@@ -25,4 +25,9 @@ const obtenerReportesPorEstado = async(filtros = {}) => {
     return result
 }
 
-export { crearReporte, obtenerReportePorId, obtenerReportesPorEstado }
+const cambiarEstadoReportePorId = async (id, nuevoEstado) => {
+    const [result] = await db.execute('UPDATE reportes SET estado = ? WHERE id = ?', [nuevoEstado, id]);
+    return result;
+}
+
+export { crearReporte, obtenerReportePorId, obtenerReportesPorEstado, cambiarEstadoReportePorId }

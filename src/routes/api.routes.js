@@ -5,7 +5,8 @@ import authRoutes from './auth.routes.js';
 import valoracionesRoutes from './valoraciones.routes.js'
 import categoriasRoutes from './categorias.routes.js';
 import articulosRoutes from './articulos.routes.js';
-import reportesRoutes from './reportes.routes.js'
+import reportesRoutes from './reportes.routes.js';
+import moderacionesRoutes from './moderaciones.routes.js';
 
 
 const router = Router();
@@ -13,6 +14,7 @@ const router = Router();
 router.use('/usuarios', usuariosRoutes);
 router.use('/auth', authRoutes);
 router.use('/valoraciones', valoracionesRoutes)
+router.use('/moderaciones', moderacionesRoutes)
 
 router.use('/categorias', categoriasRoutes);
 router.use('/articulos', articulosRoutes);

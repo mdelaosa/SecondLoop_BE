@@ -16,3 +16,7 @@ Content-Type: application/json
 ###GET Reportes
 GET {{baseUrl}}/api/reportes?estado=PENDIENTE
 Authorization: {{token}}
+
+###PATCH Cambiar estado de reporte
+PATCH {{baseUrl}}/api/reportes/1/REVISADO
+Authorization: {{token}}

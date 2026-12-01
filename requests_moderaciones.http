@@ -1,0 +1,18 @@
+// Requests to test the API from VS Code (REST Client extension)
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MDkyNjA4LCJleHAiOjE3OTYwOTYyMDh9.OeqFTFaUaWm7OBtWGler2O0n3fojINHjT3TAo3uzNoo
+
+###POST Moderacion
+POST {{baseUrl}}/api/moderaciones
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "accion": "testing",
+    "detalle": "detalle testing",
+    "reporte_id": 2
+}
+
+###GET Moderaciones
+GET {{baseUrl}}/api/moderaciones/reporte/2
+Authorization: {{token}}
