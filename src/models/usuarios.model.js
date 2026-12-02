@@ -8,7 +8,10 @@ import db from '../config/db.js';
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerUsuarioPorId = async (id) => {
-    const [result] = await db.execute('SELECT * FROM usuarios WHERE id = ?', [id]);
+    const [result] = await db.execute(
+        'SELECT id, nombre, apellidos, username, email, rol, foto, localizacion, codigo_postal, esta_activo, creado_en FROM usuarios WHERE id = ?',
+        [id]
+    );
     if (result.length === 0) return null;
     return result[0];
 }

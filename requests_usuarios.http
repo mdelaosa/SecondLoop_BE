@@ -1,7 +1,6 @@
 // Requests to test the API from VS Code (REST Client extension)
 @baseUrl = http://localhost:3000
 @token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MDg2NjA4LCJleHAiOjE3OTYwOTAyMDh9.VxHHu_TAp3di_Sv42eu3hZjvmdEr4L7f8AxYMYqMx1w
-### POST Registrar usuario
 
 ### GET Obtener perfil de usuario desde el token
 GET {{baseUrl}}/api/usuarios/perfil

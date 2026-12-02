@@ -40,7 +40,6 @@
       "apellidos": "Andrade",
       "username": "marlenandrade",
       "email": "marlenandrade@mail.com",
-      "password": "$2b$...",
       "foto": "https://example.com/foto.jpg",
       "localizacion": "Madrid",
       "codigo_postal": "28001",
