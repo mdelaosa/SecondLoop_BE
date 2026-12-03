@@ -66,7 +66,6 @@ export const ESTADO_ARTICULO = {
 // Estado del reporte 
 
 export const ESTADO_REPORTE = {
-  PENDIENTE: 'PENDIENTE',
   EN_REVISION: 'EN_REVISION',
   REVISADO: 'REVISADO',
 };
