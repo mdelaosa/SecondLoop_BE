@@ -8,7 +8,16 @@ import db from '../config/db.js';
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerMensajes = async (conversacion_id) => {
-    const [result] = await db.execute('SELECT * FROM mensajes WHERE conversacion_id = ? ORDER BY enviado_en ASC, id ASC', [conversacion_id]);
+    // El username del emisor viaja con cada mensaje: el hilo lo necesita para nombrar a la otra
+    // persona, y así no hace falta una segunda consulta desde el cliente.
+    const [result] = await db.execute(
+        `SELECT m.*, u.username AS emisor_username
+        FROM mensajes m
+        JOIN usuarios u ON u.id = m.emisor_id
+        WHERE m.conversacion_id = ?
+        ORDER BY m.enviado_en ASC, m.id ASC`,
+        [conversacion_id]
+    );
     return result;
 }
 
@@ -36,7 +45,13 @@ const marcarMensajesLeidos = async (conversacion_id, emisor_id) => {
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerMensajePorId = async (id) => {
-    const [result] = await db.execute('SELECT * FROM mensajes WHERE id = ?', [id]);
+    const [result] = await db.execute(
+        `SELECT m.*, u.username AS emisor_username
+        FROM mensajes m
+        JOIN usuarios u ON u.id = m.emisor_id
+        WHERE m.id = ?`,
+        [id]
+    );
     if (result.length === 0) return null;
     return result[0];
 }
