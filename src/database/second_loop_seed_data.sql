@@ -112,26 +112,26 @@ INSERT INTO favoritos (usuario_id, articulo_id) VALUES
 (5,14);
 
 INSERT INTO fotos (imagen, articulo_id) VALUES
-('articulo1.jpg',1),
-('articulo2.jpg',2),
-('articulo3.jpg',3),
-('articulo4.jpg',4),
-('articulo5.jpg',5),
-('articulo6.jpg',6),
-('articulo7.jpg',7),
-('articulo8.jpg',8),
-('articulo9.jpg',9),
-('articulo10.jpg',10),
-('articulo11.jpg',11),
-('articulo12.jpg',12),
-('articulo13.jpg',13),
-('articulo14.jpg',14),
-('articulo15.jpg',15),
-('articulo16.jpg',16),
-('articulo17.jpg',17),
-('articulo18.jpg',18),
-('articulo19.jpg',19),
-('articulo20.jpg',20);
+('http://localhost:3000/images/articulo1.jpg',1),
+('http://localhost:3000/images/articulo2.jpg',2),
+('http://localhost:3000/images/articulo3.jpg',3),
+('http://localhost:3000/images/articulo4.jpg',4),
+('http://localhost:3000/images/articulo5.jpg',5),
+('http://localhost:3000/images/articulo6.jpg',6),
+('http://localhost:3000/images/articulo7.jpg',7),
+('http://localhost:3000/images/articulo8.jpg',8),
+('http://localhost:3000/images/articulo9.jpg',9),
+('http://localhost:3000/images/articulo10.jpg',10),
+('http://localhost:3000/images/articulo11.jpg',11),
+('http://localhost:3000/images/articulo12.jpg',12),
+('http://localhost:3000/images/articulo13.jpg',13),
+('http://localhost:3000/images/articulo14.jpg',14),
+('http://localhost:3000/images/articulo15.jpg',15),
+('http://localhost:3000/images/articulo16.jpg',16),
+('http://localhost:3000/images/articulo17.jpg',17),
+('http://localhost:3000/images/articulo18.jpg',18),
+('http://localhost:3000/images/articulo19.jpg',19),
+('http://localhost:3000/images/articulo20.jpg',20);
 
 INSERT INTO mensajes (mensaje, conversacion_id, emisor_id) VALUES
 
