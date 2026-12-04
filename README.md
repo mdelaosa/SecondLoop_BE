@@ -72,7 +72,8 @@ Antes de empezar, asegúrate de tener instalado en tu equipo:
 
 5. **Crea la base de datos local (`second_loop_db`):**
    * Abre **MySQL Workbench** y conéctate a tu servidor local.
-   * Ejecuta el script **`database/second_loop_schema.sql`** (`File > Run SQL Script...`) para crear automáticamente la base de datos y sus tablas.
+   * Ejecuta el script **`src/database/second_loop_schema.sql`** (`File > Run SQL Script...`) para crear automáticamente la base de datos y sus tablas.
+   * Cuando cambie el esquema, vuelve a ejecutar el mismo script: las tablas se crean con `IF NOT EXISTS` y los cambios posteriores (índices y longitud de columnas) se aplican solo si faltan, así que una segunda pasada no borra ni modifica datos.
    *(Nota: El archivo `database/second_loop_db.mwb` contiene el diagrama visual EER).*
 
 ---
