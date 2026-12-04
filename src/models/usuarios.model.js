@@ -45,6 +45,10 @@ const borrarUsuario = async (id) => {
     const [result] = await db.execute('UPDATE usuarios SET esta_activo = 0 WHERE id = ?', [id]);
     return result;
 }
+const reactivarUsuario = async (id) => {
+    const [result] = await db.execute('UPDATE usuarios SET esta_activo = 1 WHERE id = ?', [id]);
+    return result;
+}
 
 /**
  * Inserta un nuevo usuario en la base de datos.
@@ -119,4 +123,4 @@ const obtenerArticulos = async (id) => {
 }
 
 
-export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos };
+export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };

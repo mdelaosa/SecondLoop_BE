@@ -212,7 +212,7 @@ COLLATE = utf8mb4_unicode_ci;
 CREATE TABLE IF NOT EXISTS `second_loop_db`.`reportes` (
   `id` INT NOT NULL AUTO_INCREMENT,
   `motivo` VARCHAR(255) NOT NULL,
-  `detalle` VARCHAR(255) NULL DEFAULT NULL,
+  `detalle` VARCHAR(500) NULL DEFAULT NULL,
   `estado` ENUM('EN_REVISION', 'REVISADO') NOT NULL DEFAULT 'EN_REVISION',
   `creado_en` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `usuario_reportado_id` INT NULL DEFAULT NULL,
@@ -248,7 +248,7 @@ COLLATE = utf8mb4_unicode_ci;
 -- -----------------------------------------------------
 CREATE TABLE IF NOT EXISTS `second_loop_db`.`moderaciones` (
   `id` INT NOT NULL AUTO_INCREMENT,
-  `accion` VARCHAR(100) NOT NULL,
+  `accion` ENUM('RETIRAR_ARTICULO', 'BLOQUEAR_USUARIO', 'CIERRE_SIN_INFRACCION', 'REABRIR_REPORTE') NOT NULL,
   `detalle` VARCHAR(255) NULL DEFAULT NULL,
   `creado_en` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `reporte_id` INT NOT NULL,

@@ -1,6 +1,6 @@
 // Requests to test the API from VS Code (REST Client extension)
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MDg2NjA4LCJleHAiOjE3OTYwOTAyMDh9.VxHHu_TAp3di_Sv42eu3hZjvmdEr4L7f8AxYMYqMx1w
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MzU4MzM2LCJleHAiOjE3OTYzNjE5MzZ9.UI3Z6ZohjpwQSa09F29Nt37i4Mj5hJH5NSoFSyqrLMY
 
 ###POST Reporte
 POST {{baseUrl}}/api/reportes
@@ -10,11 +10,11 @@ Content-Type: application/json
 {
     "motivo": "testing",
     "detalle": "detalle testing",
-    "usuario_reportado_id": 2
+    "usuario_reportado_id": 3
 }
 
 ###GET Reportes
-GET {{baseUrl}}/api/reportes?estado=PENDIENTE
+GET {{baseUrl}}/api/reportes?estado=EN_REVISION
 Authorization: {{token}}
 
 ###PATCH Cambiar estado de reporte

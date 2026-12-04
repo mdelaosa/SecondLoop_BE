@@ -9,4 +9,9 @@ const obtenerHistorialDeModeracionPorId = async (reporte_id) => {
     const [result] = await db.execute('SELECT * FROM moderaciones WHERE reporte_id = ?', [reporte_id]);
     return result;
 }
-export { registrarModeracion, obtenerHistorialDeModeracionPorId }
+
+const obtenerModeracionPorId = async (id) => {
+    const [result] = await db.execute('SELECT * FROM moderaciones WHERE id = ?', [id]);
+    return result[0];
+}
+export { registrarModeracion, obtenerHistorialDeModeracionPorId, obtenerModeracionPorId }

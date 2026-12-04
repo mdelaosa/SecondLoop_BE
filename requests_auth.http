@@ -21,6 +21,6 @@ POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
 {
-    "email": "juan@email.com",
+    "email": "admin@secondloop.com",
     "password": "Abc123456!"
 }
