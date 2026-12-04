@@ -61,3 +61,40 @@ Content-Type: application/json
 DELETE {{baseUrl}}/api/valoraciones/25
 Authorization: {{token}}
 
+### GET Listar mis conversaciones
+GET {{baseUrl}}/api/conversaciones
+Authorization: {{token}}
+
+### POST Iniciar conversación sobre un artículo
+POST {{baseUrl}}/api/conversaciones
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "articulo_id": 1
+}
+
+### GET Historial de mensajes de una conversación
+GET {{baseUrl}}/api/conversaciones/1/mensajes
+Authorization: {{token}}
+
+### POST Enviar un mensaje en una conversación
+POST {{baseUrl}}/api/conversaciones/1/mensajes
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "mensaje": "¿Sigue disponible la camiseta?"
+}
+
+### GET Listar mis notificaciones
+GET {{baseUrl}}/api/notificaciones
+Authorization: {{token}}
+
+### PATCH Marcar una notificación como leída
+PATCH {{baseUrl}}/api/notificaciones/1/leer
+Authorization: {{token}}
+
+### PATCH Marcar todas las notificaciones como leídas
+PATCH {{baseUrl}}/api/notificaciones/leer-todas
+Authorization: {{token}}
