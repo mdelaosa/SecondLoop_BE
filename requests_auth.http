@@ -1,0 +1,26 @@
+// Requests to test the API from VS Code (REST Client extension)
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MDg2NjA4LCJleHAiOjE3OTYwOTAyMDh9.VxHHu_TAp3di_Sv42eu3hZjvmdEr4L7f8AxYMYqMx1w
+### POST Registrar usuario
+POST {{baseUrl}}/api/auth/registro
+Content-Type: application/json
+
+{
+    "nombre": "Marlen",
+    "apellidos": "Andrade",
+    "username": "marlenandrade",
+    "email": "marlenandrade@mail.com",
+    "password": "Abc123456!",
+    "foto": "https://example.com/foto.jpg",
+    "localizacion": "Madrid",
+    "codigo_postal": "28001"
+}
+
+### POST Login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+    "email": "admin@secondloop.com",
+    "password": "Abc123456!"
+}

@@ -8,7 +8,10 @@ import db from '../config/db.js';
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerUsuarioPorId = async (id) => {
-    const [result] = await db.execute('SELECT * FROM usuarios WHERE id = ?', [id]);
+    const [result] = await db.execute(
+        'SELECT id, nombre, apellidos, username, email, rol, foto, localizacion, codigo_postal, esta_activo, creado_en FROM usuarios WHERE id = ?',
+        [id]
+    );
     if (result.length === 0) return null;
     return result[0];
 }
@@ -40,6 +43,10 @@ const actualizarUsuario = async (id, {nombre, apellidos, username, email, foto,}
  */
 const borrarUsuario = async (id) => {
     const [result] = await db.execute('UPDATE usuarios SET esta_activo = 0 WHERE id = ?', [id]);
+    return result;
+}
+const reactivarUsuario = async (id) => {
+    const [result] = await db.execute('UPDATE usuarios SET esta_activo = 1 WHERE id = ?', [id]);
     return result;
 }
 
@@ -116,4 +123,4 @@ const obtenerArticulos = async (id) => {
 }
 
 
-export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos };
+export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };

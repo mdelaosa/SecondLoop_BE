@@ -1,7 +1,6 @@
 // Requests to test the API from VS Code (REST Client extension)
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzk2MDU2NDA0LCJleHAiOjE3OTYwNjAwMDR9.chJKx7EIS7ymP4Es4mA9fej6J15aITLi1P-AJj93FW4
-
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzk2MDg0MzYyLCJleHAiOjE3OTYwODc5NjJ9.7H_QXWNVLj9gdXtaEWzGT_JHqZpeL1ONH1HcEy8r9UM
 ### ==========================================
 ### CATEGORIAS
 ### ==========================================

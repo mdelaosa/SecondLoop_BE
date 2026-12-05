@@ -23,11 +23,11 @@ INSERT INTO categorias (nombre) VALUES
 INSERT INTO usuarios
 (nombre, apellidos, username, email, password, rol, foto, localizacion, codigo_postal)
 VALUES
-('Laura','Sanchez','lauras','admin@secondloop.com','123456','ADMINISTRADOR','laura.jpg','Madrid','28001'),
-('Carlos','Ruiz','carlosr','moderador@secondloop.com','123456','MODERADOR','carlos.jpg','Valencia','46001'),
-('Juan','Perez','juanp','juan@email.com','123456','USUARIO','juan.jpg','Barcelona','08001'),
-('Ana','Martin','anam','ana@email.com','123456','USUARIO','ana.jpg','Sevilla','41001'),
-('Pedro','Garcia','pedrog','pedro@email.com','123456','USUARIO','pedro.jpg','Bilbao','48001'),
+('Laura','Sanchez','lauras','admin@secondloop.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','ADMINISTRADOR','laura.jpg','Madrid','28001'),
+('Carlos','Ruiz','carlosr','moderador@secondloop.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','MODERADOR','carlos.jpg','Valencia','46001'),
+('Juan','Perez','juanp','juan@email.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','USUARIO','juan.jpg','Barcelona','08001'),
+('Ana','Martin','anam','ana@email.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','USUARIO','ana.jpg','Sevilla','41001'),
+('Pedro','Garcia','pedrog','pedro@email.com','$2b$10$my3T1mzp9eUP7oo7l9ANieQXe9RLJvUnOLbJlhdiYvFW21qisfsM6','USUARIO','pedro.jpg','Bilbao','48001'),
 ('Admin','Garcia','adming','admin@email.com','$2b$10$pmyfIPJVy02yBym02lrvEeFKKG/jRCAyplacsOFIsfYwCRHo8hsCm','ADMINISTRADOR','admin.jpg','Madrid','28001');
 
 -- =====================================================
@@ -39,11 +39,11 @@ INSERT INTO articulos
 estado_conservacion, estado, categoria_id, vendedor_id, comprador_id)
 VALUES
 
-('Camiseta Nike Negra','Camiseta deportiva talla M',20.00,'M','UNISEX','Nike','COMO_NUEVO','PUBLICADO',1,1,NULL),
-('Jeans Levis 501','Vaquero clasico azul',35.00,'L','H','Levis','BUEN_ESTADO','PUBLICADO',2,2,NULL),
-('Adidas Running','Zapatillas deportivas blancas',50.00,'UNICA','UNISEX','Adidas','NUEVO','PUBLICADO',3,3,NULL),
-('Chaqueta Zara','Ideal para invierno',40.00,'M','M','Zara','COMO_NUEVO','PUBLICADO',4,4,NULL),
-('Sudadera Puma','Color gris oscuro',25.00,'L','UNISEX','Puma','BUEN_ESTADO','PUBLICADO',5,5,NULL),
+('Camiseta Nike Negra','Camiseta deportiva talla M',20.00,'M','UNISEX','Nike','COMO_NUEVO','EN_REVISION',1,1,NULL),
+('Jeans Levis 501','Vaquero clasico azul',35.00,'L','H','Levis','BUEN_ESTADO','EN_REVISION',2,2,NULL),
+('Adidas Running','Zapatillas deportivas blancas',50.00,'UNICA','UNISEX','Adidas','NUEVO','EN_REVISION',3,3,NULL),
+('Chaqueta Zara','Ideal para invierno',40.00,'M','M','Zara','COMO_NUEVO','EN_REVISION',4,4,NULL),
+('Sudadera Puma','Color gris oscuro',25.00,'L','UNISEX','Puma','BUEN_ESTADO','EN_REVISION',5,5,NULL),
 
 ('Camiseta Vans','Color vino talla M',18.00,'M','UNISEX','Vans','BUEN_ESTADO','PUBLICADO',1,1,NULL),
 ('Pantalon Pull&Bear','Slim fit negro',22.00,'M','H','Pull&Bear','COMO_NUEVO','PUBLICADO',2,2,NULL),
@@ -112,26 +112,26 @@ INSERT INTO favoritos (usuario_id, articulo_id) VALUES
 (5,14);
 
 INSERT INTO fotos (imagen, articulo_id) VALUES
-('articulo1.jpg',1),
-('articulo2.jpg',2),
-('articulo3.jpg',3),
-('articulo4.jpg',4),
-('articulo5.jpg',5),
-('articulo6.jpg',6),
-('articulo7.jpg',7),
-('articulo8.jpg',8),
-('articulo9.jpg',9),
-('articulo10.jpg',10),
-('articulo11.jpg',11),
-('articulo12.jpg',12),
-('articulo13.jpg',13),
-('articulo14.jpg',14),
-('articulo15.jpg',15),
-('articulo16.jpg',16),
-('articulo17.jpg',17),
-('articulo18.jpg',18),
-('articulo19.jpg',19),
-('articulo20.jpg',20);
+('http://localhost:3000/images/articulo1.jpg',1),
+('http://localhost:3000/images/articulo2.jpg',2),
+('http://localhost:3000/images/articulo3.jpg',3),
+('http://localhost:3000/images/articulo4.jpg',4),
+('http://localhost:3000/images/articulo5.jpg',5),
+('http://localhost:3000/images/articulo6.jpg',6),
+('http://localhost:3000/images/articulo7.jpg',7),
+('http://localhost:3000/images/articulo8.jpg',8),
+('http://localhost:3000/images/articulo9.jpg',9),
+('http://localhost:3000/images/articulo10.jpg',10),
+('http://localhost:3000/images/articulo11.jpg',11),
+('http://localhost:3000/images/articulo12.jpg',12),
+('http://localhost:3000/images/articulo13.jpg',13),
+('http://localhost:3000/images/articulo14.jpg',14),
+('http://localhost:3000/images/articulo15.jpg',15),
+('http://localhost:3000/images/articulo16.jpg',16),
+('http://localhost:3000/images/articulo17.jpg',17),
+('http://localhost:3000/images/articulo18.jpg',18),
+('http://localhost:3000/images/articulo19.jpg',19),
+('http://localhost:3000/images/articulo20.jpg',20);
 
 INSERT INTO mensajes (mensaje, conversacion_id, emisor_id) VALUES
 
@@ -196,58 +196,23 @@ INSERT INTO mensajes (mensaje, conversacion_id, emisor_id) VALUES
 ('Si continua publicado',20,5);
 
 INSERT INTO reportes
-(motivo, detalle, usuario_reportado_id, emisor_id, articulo_id)
+(motivo, detalle, estado, usuario_reportado_id, emisor_id, articulo_id)
 VALUES
-('Spam','Publicaciones repetidas',1,2,1),
-('Contenido ofensivo','Descripcion inapropiada',2,3,2),
-('Articulo falso','No coincide con fotos',3,4,3),
-('Fraude','Posible estafa',4,5,4),
-('Spam','Duplicado',5,1,5),
+('Spam','Publicaciones repetidas','EN_REVISION',NULL,2,1),
+('Contenido ofensivo','Descripcion inapropiada','EN_REVISION',NULL,3,2),
+('Articulo falso','No coincide con fotos','EN_REVISION',NULL,4,3),
+('Fraude','Posible estafa','EN_REVISION',NULL,5,4),
+('Spam','Duplicado','EN_REVISION',NULL,1,5);
 
-('Lenguaje ofensivo','Insultos',1,3,6),
-('Venta engañosa','Datos incorrectos',2,4,7),
-('Articulo prohibido','Revisar',3,5,8),
-('Fraude','Actividad sospechosa',4,1,9),
-('Spam','Demasiados anuncios',5,2,10),
-
-('Incumplimiento','No responde',1,4,11),
-('Descripcion falsa','Condicion incorrecta',2,5,12),
-('Engaño','Marca incorrecta',3,1,13),
-('Spam','Contenido repetido',4,2,14),
-('Fraude','Sospechoso',5,3,15),
-
-('Contenido ofensivo','Texto inapropiado',1,5,16),
-('Articulo ilegal','Revisar publicacion',2,1,17),
-('Incumplimiento','Posible abuso',3,2,18),
-('Descripcion falsa','No coincide',4,3,19),
-('Spam','Demasiados anuncios',5,4,20);
 
 INSERT INTO moderaciones
 (accion, detalle, reporte_id, moderador_id)
 VALUES
-('Advertencia','Primer aviso',1,2),
-('Revision','Caso abierto',2,2),
-('Eliminacion','Articulo eliminado',3,2),
-('Revision','Pendiente',4,2),
-('Advertencia','Incumplimiento',5,2),
-
-('Bloqueo temporal','3 dias',6,2),
-('Revision','Analizando',7,2),
-('Advertencia','Normas',8,2),
-('Eliminacion','Incumplimiento grave',9,2),
-('Revision','Pendiente',10,2),
-
-('Advertencia','Primer aviso',11,2),
-('Revision','Caso abierto',12,2),
-('Eliminacion','Retirado',13,2),
-('Revision','Analisis',14,2),
-('Advertencia','Normativa',15,2),
-
-('Bloqueo temporal','7 dias',16,2),
-('Revision','Abierto',17,2),
-('Advertencia','Comportamiento',18,2),
-('Eliminacion','Retirado',19,2),
-('Cierre','Caso resuelto',20,2);
+('CIERRE_SIN_INFRACCION','Primer aviso',1,2),
+('REABRIR_REPORTE','Caso abierto',2,2),
+('RETIRAR_ARTICULO','Articulo eliminado',3,2),
+('REABRIR_REPORTE','Pendiente',4,2),
+('CIERRE_SIN_INFRACCION','Incumplimiento',5,2);
 
 INSERT INTO notificaciones
 (titulo,mensaje,usuario_id)

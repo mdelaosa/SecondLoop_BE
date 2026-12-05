@@ -1,30 +1,6 @@
 // Requests to test the API from VS Code (REST Client extension)
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NiwiaWF0IjoxNzk2MDUyMDE4LCJleHAiOjE3OTYwNTU2MTh9.SCMKEsqopS5VnNSsOXj13k3yWU19naciJ5rSfPIb5pg
-
-### POST Registrar usuario
-POST {{baseUrl}}/api/auth/registro
-Content-Type: application/json
-
-{
-    "nombre": "Marlen",
-    "apellidos": "Andrade",
-    "username": "marlenandrade",
-    "email": "marlenandrade@mail.com",
-    "password": "123456",
-    "foto": "https://example.com/foto.jpg",
-    "localizacion": "Madrid",
-    "codigo_postal": "28001"
-}
-
-### POST Login
-POST {{baseUrl}}/api/auth/login
-Content-Type: application/json
-
-{
-    "email": "admin@email.com",
-    "password": "123456"
-}
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk2MDg2NjA4LCJleHAiOjE3OTYwOTAyMDh9.VxHHu_TAp3di_Sv42eu3hZjvmdEr4L7f8AxYMYqMx1w
 
 ### GET Obtener perfil de usuario desde el token
 GET {{baseUrl}}/api/usuarios/perfil
