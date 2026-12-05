@@ -9,7 +9,7 @@ import categoriasRoutes from './categorias.routes.js';
 import articulosRoutes from './articulos.routes.js';
 import reportesRoutes from './reportes.routes.js';
 import moderacionesRoutes from './moderaciones.routes.js';
-
+import estadisticasRoutes from './estadisticas.routes.js';
 
 const router = Router();
 
@@ -23,5 +23,6 @@ router.use('/moderaciones', moderacionesRoutes)
 router.use('/categorias', categoriasRoutes);
 router.use('/articulos', articulosRoutes);
 router.use('/reportes', reportesRoutes)
+router.use('/estadisticas', estadisticasRoutes)
 
 export default router;
