@@ -16,6 +16,46 @@ Content-Type: application/json
     "codigo_postal": "28001"
 }
 
+
+### POST Registrar usuario
+POST {{baseUrl}}/api/auth/registro
+Content-Type: multipart/form-data; boundary=----BoundaryRegistro
+
+------BoundaryRegistro
+Content-Disposition: form-data; name="nombre"
+
+Marlen
+------BoundaryRegistro
+Content-Disposition: form-data; name="apellidos"
+
+Andrade
+------BoundaryRegistro
+Content-Disposition: form-data; name="username"
+
+marlenandrade3
+------BoundaryRegistro
+Content-Disposition: form-data; name="email"
+
+marlenandrade3@mail.com
+------BoundaryRegistro
+Content-Disposition: form-data; name="password"
+
+Abc123456!
+------BoundaryRegistro
+Content-Disposition: form-data; name="localizacion"
+
+Madrid
+------BoundaryRegistro
+Content-Disposition: form-data; name="codigo_postal"
+
+28001
+------BoundaryRegistro
+Content-Disposition: form-data; name="imagenes"; filename="articulo1.jpg"
+Content-Type: image/jpeg
+
+< ./public/images/articulo1.jpg
+------BoundaryRegistro--
+
 ### POST Login
 POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
