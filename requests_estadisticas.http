@@ -1,0 +1,9 @@
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NywiaWF0IjoxNzk2MDg0MzYyLCJleHAiOjE3OTYwODc5NjJ9.7H_QXWNVLj9gdXtaEWzGT_JHqZpeL1ONH1HcEy8r9UM
+### ==========================================
+### ESTADISTICAS
+### ==========================================
+
+### GET estadisticas 
+GET {{baseUrl}}/api/estadisticas
+Authorization: {{token}}
