@@ -8,7 +8,6 @@ import { selectById } from "../models/articulos.model.js";
 const publicarModeracion = async (req, res) => {
     const { accion, detalle, reporte_id } = req.body;
     const moderador_id = req.usuario.id;
-    const moderacionId = await registrarModeracion({ accion, detalle, reporte_id, moderador_id });
     const reporte = req.reporte;
     let reporteEstado = '';
     let mensajeNotificacion = '';
@@ -59,6 +58,7 @@ const publicarModeracion = async (req, res) => {
         await cambiarEstadoReportePorId(reporte_id, reporteEstado);
         usuarioIdNotificacion = reporte.usuario_reportado_id;
     }
+    const moderacionId = await registrarModeracion({ accion, detalle, reporte_id, moderador_id });
     const reporte_actualizado = await obtenerReportePorId(reporte_id);
     const moderacion = await obtenerModeracionPorId(moderacionId);
     await insertarNotificacion({

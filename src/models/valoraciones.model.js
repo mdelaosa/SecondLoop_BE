@@ -8,7 +8,7 @@ import db from '../config/db.js';
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerValoraciones = async (id) => {
-    const [result] = await db.execute('SELECT * FROM valoraciones WHERE receptor_id = ?', [id]);
+    const [result] = await db.execute('SELECT valoraciones.*, usuarios.username AS emisor_username, usuarios.foto AS emisor_foto FROM second_loop_db.valoraciones JOIN usuarios ON valoraciones.emisor_id = usuarios.id WHERE receptor_id = ?', [id]);
     return result;
 }
 
@@ -20,7 +20,7 @@ const obtenerValoraciones = async (id) => {
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerValoracionPorId = async (id) => {
-    const [result] = await db.execute('SELECT * FROM valoraciones WHERE id = ?', [id])
+    const [result] = await db.execute('SELECT valoraciones.*, usuarios.username AS emisor_username, usuarios.foto AS emisor_foto FROM second_loop_db.valoraciones JOIN usuarios ON valoraciones.emisor_id = usuarios.id WHERE id = ?', [id])
     if (result.length === 0) return null;
     return result[0]
 }
