@@ -8,7 +8,6 @@ import { selectById } from "../models/articulos.model.js";
 const publicarModeracion = async (req, res) => {
     const { accion, detalle, reporte_id } = req.body;
     const moderador_id = req.usuario.id;
-    const moderacionId = await registrarModeracion({ accion, detalle, reporte_id, moderador_id });
     const reporte = req.reporte;
     let reporteEstado = '';
     let mensajeNotificacion = '';
@@ -36,9 +35,6 @@ const publicarModeracion = async (req, res) => {
         const articulo = await selectById(reporte.articulo_id);
         usuarioIdNotificacion = articulo.vendedor_id;
     } else if (reporte.tipo_reporte === 'Usuario') {
-        if (req.usuario.rol !== 'ADMINISTRADOR') {
-            return res.status(403).json({ message: 'Solo los administradores pueden moderar reportes de usuarios' });
-        }
         if (req.usuario.id === reporte.usuario_reportado_id) {
             return res.status(403).json({ message: 'No puedes moderar tu propio reporte' });
         }
@@ -59,6 +55,7 @@ const publicarModeracion = async (req, res) => {
         await cambiarEstadoReportePorId(reporte_id, reporteEstado);
         usuarioIdNotificacion = reporte.usuario_reportado_id;
     }
+    const moderacionId = await registrarModeracion({ accion, detalle, reporte_id, moderador_id });
     const reporte_actualizado = await obtenerReportePorId(reporte_id);
     const moderacion = await obtenerModeracionPorId(moderacionId);
     await insertarNotificacion({
