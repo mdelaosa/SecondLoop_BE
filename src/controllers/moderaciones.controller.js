@@ -35,9 +35,6 @@ const publicarModeracion = async (req, res) => {
         const articulo = await selectById(reporte.articulo_id);
         usuarioIdNotificacion = articulo.vendedor_id;
     } else if (reporte.tipo_reporte === 'Usuario') {
-        if (req.usuario.rol !== 'ADMINISTRADOR') {
-            return res.status(403).json({ message: 'Solo los administradores pueden moderar reportes de usuarios' });
-        }
         if (req.usuario.id === reporte.usuario_reportado_id) {
             return res.status(403).json({ message: 'No puedes moderar tu propio reporte' });
         }
