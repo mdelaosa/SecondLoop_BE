@@ -23,6 +23,10 @@ Content-Type: application/json
 DELETE {{baseUrl}}/api/usuarios/perfil
 Authorization: {{token}}
 
+### GET Listar todos los usuarios (solo ADMINISTRADOR)
+GET {{baseUrl}}/api/usuarios
+Authorization: {{token}}
+
 ### PATCH Cambiar estado de usuario (activo/inactivo)
 PATCH {{baseUrl}}/api/usuarios/5/estado
 Authorization: {{token}}
