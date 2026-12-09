@@ -1,14 +1,18 @@
 import multer from 'multer';
 import path from 'node:path';
+import { writeFile } from 'node:fs/promises';
+
+const generarNombreArchivo = (file) => {
+    const extension = path.extname(file.originalname).toLowerCase();
+    return `${Date.now()}-${Math.round(Math.random() * 1e6)}${extension}`;
+};
 
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         cb(null, 'public/images');
     },
     filename: (req, file, cb) => {
-        const extension = path.extname(file.originalname).toLowerCase();
-        const nombreUnico = `${Date.now()}-${Math.round(Math.random() * 1e6)}${extension}`;
-        cb(null, nombreUnico);
+        cb(null, generarNombreArchivo(file));
     }
 });
 
@@ -30,4 +34,30 @@ const uploadFotos = multer({
     }
 });
 
-export { uploadFotos };
+const uploadFotoRegistro = multer({
+    storage: multer.memoryStorage(),
+    fileFilter,
+    limits: {
+        fileSize: 5 * 1024 * 1024
+    }
+});
+
+const guardarFoto = async (req, res, next) => {
+    if (!req.file) {
+        return next();
+    }
+
+    const filename = generarNombreArchivo(req.file);
+    const filepath = path.join('public', 'images', filename);
+
+    try {
+        await writeFile(filepath, req.file.buffer, { flag: 'wx' });
+        req.file.filename = filename;
+        req.file.path = filepath;
+        next();
+    } catch (error) {
+        next(error);
+    }
+};
+
+export { uploadFotos, uploadFotoRegistro, guardarFoto };
