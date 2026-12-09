@@ -16,6 +16,15 @@ const obtenerUsuarioPorId = async (id) => {
     return result[0];
 }
 
+const obtenerUsuarioPorUsername = async (username) => {
+    const [result] = await db.execute(
+        'SELECT id, nombre, apellidos, username, email, rol, foto, localizacion, codigo_postal, esta_activo, creado_en FROM usuarios WHERE username = ?',
+        [username]
+    );
+    if (result.length === 0) return null;
+    return result[0];
+}
+
 /**
  * Obtiene todos los usuarios registrados, sin incluir la contraseña.
  *
@@ -136,4 +145,4 @@ const obtenerArticulos = async (id) => {
 }
 
 
-export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };
+export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, obtenerUsuarioPorUsername, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };
