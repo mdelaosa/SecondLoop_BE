@@ -1,4 +1,4 @@
-import { obtenerUsuarioPorId, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos } from '../models/usuarios.model.js';
+import { obtenerUsuarioPorId, obtenerPerfilPublico, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos } from '../models/usuarios.model.js';
 
 /**
  * Obtiene el perfil del usuario autenticado.
@@ -99,6 +99,22 @@ const cambiarRolUsuario = async (req, res) => {
 }
 
 /**
+ * Obtiene el perfil público de un usuario activo.
+ *
+ * @param {import('express').Request} req - Solicitud HTTP que contiene el identificador del usuario en `req.params.id`.
+ * @param {import('express').Response} res - Respuesta HTTP con los datos públicos del usuario.
+ * @returns {Promise<void>} Finaliza la respuesta HTTP con el perfil o un 404.
+ * @throws {Error} Si ocurre un error al consultar el usuario.
+ */
+const perfilPublico = async (req, res) => {
+    const usuario = await obtenerPerfilPublico(req.params.id);
+    if (!usuario) {
+        return res.status(404).json({ message: 'Usuario no encontrado' });
+    }
+    res.json({ message: 'Perfil obtenido correctamente', usuario });
+}
+
+/**
  * Obtiene los artículos publicados por un usuario.
  *
  * @param {import('express').Request} req - Solicitud HTTP que contiene el identificador del usuario en `req.params.id`.
@@ -114,4 +130,4 @@ const obtenerArticulosUsuario = async (req, res) => {
 
 
 
-export { perfil, actualizarPerfil, borrarPerfil, listarUsuarios, cambiarEstadoUsuario, cambiarRolUsuario, obtenerArticulosUsuario };
+export { perfil, perfilPublico, actualizarPerfil, borrarPerfil, listarUsuarios, cambiarEstadoUsuario, cambiarRolUsuario, obtenerArticulosUsuario };

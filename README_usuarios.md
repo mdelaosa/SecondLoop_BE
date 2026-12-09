@@ -203,6 +203,32 @@
 
 ---
 
+## Perfil público
+
+### Recuperar el perfil público de un usuario
+- **Method:** `GET`
+- **URL:** `/api/usuarios/:id`
+- **Headers:** No requiere *(Público)*
+- **Body:** Ninguno
+- **Response (`200 OK`):**
+  ```json
+  {
+    "message": "Perfil obtenido correctamente",
+    "usuario": {
+      "id": 5,
+      "username": "usuarioejemplo",
+      "foto": null,
+      "localizacion": "Madrid",
+      "creado_en": "2026-11-20T10:15:00.000Z"
+    }
+  }
+  ```
+- **Notas:** solo devuelve datos públicos; nunca el nombre real, email, código postal, rol ni contraseña.
+- **Errores:**
+  - `404 Not Found`: El usuario no existe o está desactivado.
+
+---
+
 ## Artículos de un usuario
 
 ### Recuperar los artículos publicados por un usuario

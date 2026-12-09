@@ -16,6 +16,23 @@ const obtenerUsuarioPorId = async (id) => {
     return result[0];
 }
 
+/**
+ * Obtiene los datos públicos de un usuario activo: nunca nombre real, email,
+ * código postal, rol ni contraseña.
+ *
+ * @param {number|string} id - Identificador del usuario.
+ * @returns {Promise<Object|null>} Perfil público o `null` si no existe o está desactivado.
+ * @throws {Error} Si ocurre un error al ejecutar la consulta.
+ */
+const obtenerPerfilPublico = async (id) => {
+    const [result] = await db.execute(
+        'SELECT id, username, foto, localizacion, creado_en FROM usuarios WHERE id = ? AND esta_activo = 1',
+        [id]
+    );
+    if (result.length === 0) return null;
+    return result[0];
+}
+
 const obtenerUsuarioPorUsername = async (username) => {
     const [result] = await db.execute(
         'SELECT id, nombre, apellidos, username, email, rol, foto, localizacion, codigo_postal, esta_activo, creado_en FROM usuarios WHERE username = ?',
@@ -145,4 +162,4 @@ const obtenerArticulos = async (id) => {
 }
 
 
-export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, obtenerUsuarioPorUsername, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };
+export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, obtenerPerfilPublico, obtenerUsuarioPorUsername, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };
