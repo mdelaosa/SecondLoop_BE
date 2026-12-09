@@ -7,8 +7,9 @@
 ### Registrar un nuevo usuario
 - **Method:** `POST`
 - **URL:** `/api/auth/registro`
-- **Headers:** `Content-Type: application/json` *(Público)*
-- **Body (JSON):**
+- **Headers:** `Content-Type: multipart/form-data` *(Público; también se acepta JSON sin archivo)*
+- **Archivo opcional:** enviar la foto del perfil en el campo `imagenes`. La foto se guarda después de comprobar que el email y el username estén disponibles.
+- **Body (JSON, si no se adjunta archivo):**
   ```json
   {
     "nombre": "Marlen",

@@ -1,6 +1,7 @@
 import jwt from 'jsonwebtoken';
 
 import { obtenerUsuarioPorId } from '../models/usuarios.model.js';
+import { obtenerUsuarioPorEmail, obtenerUsuarioPorUsername } from '../models/usuarios.model.js';
 
 /**
  * Verifica el token JWT y agrega el usuario autenticado a la solicitud.
@@ -39,4 +40,17 @@ const authToken = async (req, res, next) => {
     next();
 };
 
-export { authToken };
+const checkExistenciaUsuario = async (req, res, next) => {
+    const { email, username } = req.body;
+    const usuario = await obtenerUsuarioPorEmail(email);
+    const usuarioUsername = await obtenerUsuarioPorUsername(username);
+    if (usuarioUsername) {
+        return res.status(400).json({ message: 'El username ya está registrado' });
+    }
+    if (usuario) {
+        return res.status(400).json({ message: 'El email ya está registrado' });
+    }
+    next();
+};
+
+export { authToken, checkExistenciaUsuario };
