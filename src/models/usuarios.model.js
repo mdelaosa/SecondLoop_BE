@@ -16,6 +16,15 @@ const obtenerUsuarioPorId = async (id) => {
     return result[0];
 }
 
+const obtenerUsuarioPorUsername = async (username) => {
+    const [result] = await db.execute(
+        'SELECT id, nombre, apellidos, username, email, rol, foto, localizacion, codigo_postal, esta_activo, creado_en FROM usuarios WHERE username = ?',
+        [username]
+    );
+    if (result.length === 0) return null;
+    return result[0];
+}
+
 /**
  * Actualiza los datos editables de un usuario.
  *
@@ -123,4 +132,4 @@ const obtenerArticulos = async (id) => {
 }
 
 
-export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };
+export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, obtenerUsuarioPorUsername, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };

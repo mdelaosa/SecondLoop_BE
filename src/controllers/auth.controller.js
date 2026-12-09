@@ -2,6 +2,7 @@ import { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId } from '..
 
 import jwt from 'jsonwebtoken';
 import bcrypt from 'bcryptjs';
+import { unlink } from 'node:fs/promises';
 
 /**
  * Registra un nuevo usuario.
@@ -13,17 +14,24 @@ import bcrypt from 'bcryptjs';
  */
 const registro = async (req, res) => {
 
+    if (req.file) {
+        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        req.body.foto = `${baseUrl}/images/${req.file.filename}`;
+    }
+
     req.body.password = bcrypt.hashSync(req.body.password);
+    let id;
     try {
-        const id = await insertarUsuario(req.body);
-        const usuario = await obtenerUsuarioPorId(id)
-        res.status(201).json({ message: 'Usuario registrado correctamente', usuario});
+        id = await insertarUsuario(req.body);
     } catch (error) {
-        if (error.code === 'ER_DUP_ENTRY') {
-            return res.status(400).json({ message: 'El username/email ya esta registrado' });
+        if (req.file && req.file.path) {
+            await unlink(req.file.path);
         }
         throw new Error( error.message );
     }
+
+    const usuario = await obtenerUsuarioPorId(id)
+    res.status(201).json({ message: 'Usuario registrado correctamente', usuario});
 }
 
 /**
