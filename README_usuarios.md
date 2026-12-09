@@ -99,6 +99,36 @@
 
 ## Administración de usuarios
 
+### Listar todos los usuarios
+- **Method:** `GET`
+- **URL:** `/api/usuarios`
+- **Headers:** `Authorization: <TOKEN>` *(Rol: `ADMINISTRADOR`)*
+- **Response (`200 OK`):**
+  ```json
+  {
+    "message": "Usuarios obtenidos correctamente",
+    "usuarios": [
+      {
+        "id": 5,
+        "nombre": "Usuario",
+        "apellidos": "Ejemplo",
+        "username": "usuarioejemplo",
+        "email": "usuario@example.com",
+        "rol": "USUARIO",
+        "foto": null,
+        "localizacion": "Madrid",
+        "codigo_postal": "28001",
+        "esta_activo": 1,
+        "creado_en": "2026-11-20T10:15:00.000Z"
+      }
+    ]
+  }
+  ```
+- **Notas:** incluye también los usuarios desactivados (`esta_activo: 0`) y nunca devuelve la contraseña. Ordenados del alta más reciente a la más antigua.
+- **Errores:**
+  - `401 Unauthorized`: No se envía el token.
+  - `403 Forbidden`: El token no es válido o el usuario autenticado no tiene rol `ADMINISTRADOR`.
+
 ### Cambiar el estado activo de un usuario
 - **Method:** `PATCH`
 - **URL:** `/api/usuarios/:id/estado`

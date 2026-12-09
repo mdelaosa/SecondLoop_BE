@@ -26,6 +26,19 @@ const obtenerUsuarioPorUsername = async (username) => {
 }
 
 /**
+ * Obtiene todos los usuarios registrados, sin incluir la contraseña.
+ *
+ * @returns {Promise<Object[]>} Lista de usuarios ordenada por fecha de alta, del más reciente al más antiguo.
+ * @throws {Error} Si ocurre un error al ejecutar la consulta.
+ */
+const obtenerUsuarios = async () => {
+    const [result] = await db.execute(
+        'SELECT id, nombre, apellidos, username, email, rol, foto, localizacion, codigo_postal, esta_activo, creado_en FROM usuarios ORDER BY creado_en DESC, id DESC'
+    );
+    return result;
+}
+
+/**
  * Actualiza los datos editables de un usuario.
  *
  * @param {number|string} id - Identificador del usuario a actualizar.
@@ -132,4 +145,4 @@ const obtenerArticulos = async (id) => {
 }
 
 
-export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, obtenerUsuarioPorUsername, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };
+export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, obtenerUsuarioPorUsername, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };

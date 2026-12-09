@@ -1,4 +1,4 @@
-import { obtenerUsuarioPorId, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos } from '../models/usuarios.model.js';
+import { obtenerUsuarioPorId, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos } from '../models/usuarios.model.js';
 
 /**
  * Obtiene el perfil del usuario autenticado.
@@ -48,6 +48,19 @@ const borrarPerfil = async (req, res) => {
     const { id } = req.usuario;
     await borrarUsuario(id);
     res.json({ message: 'Perfil borrado correctamente', usuario: req.usuario });
+}
+
+/**
+ * Lista todos los usuarios registrados para el panel de administración.
+ *
+ * @param {import('express').Request} req - Solicitud HTTP del administrador autenticado.
+ * @param {import('express').Response} res - Respuesta HTTP con la lista de usuarios.
+ * @returns {Promise<void>} Finaliza la respuesta HTTP con los usuarios encontrados.
+ * @throws {Error} Si ocurre un error al consultar los usuarios.
+ */
+const listarUsuarios = async (req, res) => {
+    const usuarios = await obtenerUsuarios();
+    res.json({ message: 'Usuarios obtenidos correctamente', usuarios });
 }
 
 /**
@@ -101,4 +114,4 @@ const obtenerArticulosUsuario = async (req, res) => {
 
 
 
-export { perfil, actualizarPerfil, borrarPerfil, cambiarEstadoUsuario, cambiarRolUsuario, obtenerArticulosUsuario };
+export { perfil, actualizarPerfil, borrarPerfil, listarUsuarios, cambiarEstadoUsuario, cambiarRolUsuario, obtenerArticulosUsuario };
