@@ -1,4 +1,5 @@
 import db from '../config/db.js';
+import { selectFotosByArticulo } from './articulos.model.js';
 
 /**
  * Obtiene un usuario mediante su identificador.
@@ -10,6 +11,23 @@ import db from '../config/db.js';
 const obtenerUsuarioPorId = async (id) => {
     const [result] = await db.execute(
         'SELECT id, nombre, apellidos, username, email, rol, foto, localizacion, codigo_postal, esta_activo, creado_en FROM usuarios WHERE id = ?',
+        [id]
+    );
+    if (result.length === 0) return null;
+    return result[0];
+}
+
+/**
+ * Obtiene los datos públicos de un usuario activo: nunca nombre real, email,
+ * código postal, rol ni contraseña.
+ *
+ * @param {number|string} id - Identificador del usuario.
+ * @returns {Promise<Object|null>} Perfil público o `null` si no existe o está desactivado.
+ * @throws {Error} Si ocurre un error al ejecutar la consulta.
+ */
+const obtenerPerfilPublico = async (id) => {
+    const [result] = await db.execute(
+        'SELECT id, username, foto, localizacion, creado_en FROM usuarios WHERE id = ? AND esta_activo = 1',
         [id]
     );
     if (result.length === 0) return null;
@@ -133,16 +151,33 @@ const cambiarRol = async (id, rol) => {
 }
 
 /**
- * Obtiene todos los artículos publicados por un usuario.
+ * Obtiene los artículos PUBLICADOS de un usuario activo, con su categoría y fotos.
+ * Nunca devuelve borradores, artículos en revisión, retirados ni vendidos.
  *
  * @param {number|string} id - Identificador del usuario vendedor.
- * @returns {Promise<Object[]>} Lista de artículos asociados al usuario.
+ * @returns {Promise<Object[]>} Artículos publicados, del más reciente al más antiguo.
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerArticulos = async (id) => {
-    const [result] = await db.execute('SELECT * FROM articulos WHERE vendedor_id = ?', [id]);
-    return result;
+    const [articulos] = await db.execute(
+        `SELECT
+            a.id, a.titulo, a.descripcion, a.precio, a.talla, a.genero, a.marca,
+            a.estado_conservacion, a.estado, a.publicado_en,
+            a.categoria_id, c.nombre AS categoria_nombre, a.vendedor_id
+        FROM articulos a
+        INNER JOIN categorias c ON a.categoria_id = c.id
+        INNER JOIN usuarios u ON a.vendedor_id = u.id
+        WHERE a.vendedor_id = ? AND a.estado = 'PUBLICADO' AND u.esta_activo = 1
+        ORDER BY a.publicado_en DESC`,
+        [id]
+    );
+
+    for (const articulo of articulos) {
+        articulo.fotos = await selectFotosByArticulo(articulo.id);
+    }
+
+    return articulos;
 }
 
 
-export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, obtenerUsuarioPorUsername, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };
+export { insertarUsuario, obtenerUsuarioPorEmail, obtenerUsuarioPorId, obtenerPerfilPublico, obtenerUsuarioPorUsername, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos, reactivarUsuario };

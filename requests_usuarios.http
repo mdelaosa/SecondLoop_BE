@@ -45,6 +45,9 @@ Content-Type: application/json
     "rol": "MODERADOR"
 }
 
+### GET Perfil público de un usuario
+GET {{baseUrl}}/api/usuarios/4
+
 ### GET Articulos de un usuario
 GET {{baseUrl}}/api/usuarios/4/articulos
 
