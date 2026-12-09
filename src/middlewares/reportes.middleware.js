@@ -55,13 +55,12 @@ const checkCamposNuevoReporte = async (req, res, next) => {
             return res.status(400).json({ message: 'El artículo no está publicado' });
         }
         const articulo_reporte = await obtenerReportePorArticuloId(articulo_id);
-        if (articulo_reporte) {
+        if (articulo_reporte.length > 0) {
             return res.status(400).json({ message: 'Ya existe un reporte en revisión para este artículo' });
         }
     } else {
         const usuario_reporte = await obtenerReportePorUsuarioReportadoId(usuario_reportado_id);
-        console.log(usuario_reporte)
-        if (usuario_reporte) {
+        if (usuario_reporte.length > 0) {
             return res.status(400).json({ message: 'Ya existe un reporte en revisión para este usuario' });
         }
 
