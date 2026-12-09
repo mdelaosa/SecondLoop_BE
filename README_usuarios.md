@@ -245,17 +245,23 @@
         "id": 1,
         "titulo": "Cazadora vaquera vintage",
         "descripcion": "Cazadora vaquera azul clásico, apenas usada.",
-        "precio": 25.50,
+        "precio": "25.50",
         "talla": "M",
         "genero": "UNISEX",
+        "marca": "Levi's",
         "estado_conservacion": "COMO_NUEVO",
-        "estado_publicacion": "PUBLICADO",
+        "estado": "PUBLICADO",
+        "publicado_en": "2026-11-20T10:15:00.000Z",
+        "categoria_id": 1,
+        "categoria_nombre": "Chaquetas",
         "vendedor_id": 5,
-        "categoria_id": 1
+        "fotos": [
+          { "id": 1, "imagen": "http://localhost:3000/images/cazadora.jpg" }
+        ]
       }
     ]
   }
   ```
-- **Nota:** La consulta obtiene todos los artículos asociados al usuario. Según el controlador y modelo actuales, no aplica internamente un filtro adicional por `estado_publicacion`.
+- **Notas:** solo devuelve artículos en estado `PUBLICADO`, del más reciente al más antiguo, con `categoria_nombre` y el array `fotos`. Si el usuario está desactivado, la lista llega vacía. Para ver todos los estados de los artículos propios, usa `GET /api/articulos/propios`.
 - **Errores:**
   - `404 Not Found`: El usuario identificado por `:id` no existe.

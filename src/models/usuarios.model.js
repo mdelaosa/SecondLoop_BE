@@ -1,4 +1,5 @@
 import db from '../config/db.js';
+import { selectFotosByArticulo } from './articulos.model.js';
 
 /**
  * Obtiene un usuario mediante su identificador.
@@ -150,15 +151,32 @@ const cambiarRol = async (id, rol) => {
 }
 
 /**
- * Obtiene todos los artículos publicados por un usuario.
+ * Obtiene los artículos PUBLICADOS de un usuario activo, con su categoría y fotos.
+ * Nunca devuelve borradores, artículos en revisión, retirados ni vendidos.
  *
  * @param {number|string} id - Identificador del usuario vendedor.
- * @returns {Promise<Object[]>} Lista de artículos asociados al usuario.
+ * @returns {Promise<Object[]>} Artículos publicados, del más reciente al más antiguo.
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerArticulos = async (id) => {
-    const [result] = await db.execute('SELECT * FROM articulos WHERE vendedor_id = ?', [id]);
-    return result;
+    const [articulos] = await db.execute(
+        `SELECT
+            a.id, a.titulo, a.descripcion, a.precio, a.talla, a.genero, a.marca,
+            a.estado_conservacion, a.estado, a.publicado_en,
+            a.categoria_id, c.nombre AS categoria_nombre, a.vendedor_id
+        FROM articulos a
+        INNER JOIN categorias c ON a.categoria_id = c.id
+        INNER JOIN usuarios u ON a.vendedor_id = u.id
+        WHERE a.vendedor_id = ? AND a.estado = 'PUBLICADO' AND u.esta_activo = 1
+        ORDER BY a.publicado_en DESC`,
+        [id]
+    );
+
+    for (const articulo of articulos) {
+        articulo.fotos = await selectFotosByArticulo(articulo.id);
+    }
+
+    return articulos;
 }
 
 
