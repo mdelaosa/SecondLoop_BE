@@ -50,13 +50,13 @@ const checkCamposNuevoReporte = async (req, res, next) => {
         return res.status(400).json({ message: 'No puedes reportarte a ti mismo' });
     }
     if (!usuario_reportado_id) {
-        const articulo = await selectById(articulo_id);
-        if (articulo.estado !== 'PUBLICADO') {
-            return res.status(400).json({ message: 'El artículo no está publicado' });
-        }
         const articulo_reporte = await obtenerReportePorArticuloId(articulo_id);
         if (articulo_reporte.length > 0) {
             return res.status(400).json({ message: 'Ya existe un reporte en revisión para este artículo' });
+        }
+        const articulo = await selectById(articulo_id);
+        if (articulo.estado !== 'PUBLICADO') {
+            return res.status(400).json({ message: 'El artículo no está publicado' });
         }
     } else {
         const usuario_reporte = await obtenerReportePorUsuarioReportadoId(usuario_reportado_id);
