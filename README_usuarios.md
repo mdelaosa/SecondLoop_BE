@@ -99,6 +99,36 @@
 
 ## Administración de usuarios
 
+### Listar todos los usuarios
+- **Method:** `GET`
+- **URL:** `/api/usuarios`
+- **Headers:** `Authorization: <TOKEN>` *(Rol: `ADMINISTRADOR`)*
+- **Response (`200 OK`):**
+  ```json
+  {
+    "message": "Usuarios obtenidos correctamente",
+    "usuarios": [
+      {
+        "id": 5,
+        "nombre": "Usuario",
+        "apellidos": "Ejemplo",
+        "username": "usuarioejemplo",
+        "email": "usuario@example.com",
+        "rol": "USUARIO",
+        "foto": null,
+        "localizacion": "Madrid",
+        "codigo_postal": "28001",
+        "esta_activo": 1,
+        "creado_en": "2026-11-20T10:15:00.000Z"
+      }
+    ]
+  }
+  ```
+- **Notas:** incluye también los usuarios desactivados (`esta_activo: 0`) y nunca devuelve la contraseña. Ordenados del alta más reciente a la más antigua.
+- **Errores:**
+  - `401 Unauthorized`: No se envía el token.
+  - `403 Forbidden`: El token no es válido o el usuario autenticado no tiene rol `ADMINISTRADOR`.
+
 ### Cambiar el estado activo de un usuario
 - **Method:** `PATCH`
 - **URL:** `/api/usuarios/:id/estado`
@@ -173,6 +203,32 @@
 
 ---
 
+## Perfil público
+
+### Recuperar el perfil público de un usuario
+- **Method:** `GET`
+- **URL:** `/api/usuarios/:id`
+- **Headers:** No requiere *(Público)*
+- **Body:** Ninguno
+- **Response (`200 OK`):**
+  ```json
+  {
+    "message": "Perfil obtenido correctamente",
+    "usuario": {
+      "id": 5,
+      "username": "usuarioejemplo",
+      "foto": null,
+      "localizacion": "Madrid",
+      "creado_en": "2026-11-20T10:15:00.000Z"
+    }
+  }
+  ```
+- **Notas:** solo devuelve datos públicos; nunca el nombre real, email, código postal, rol ni contraseña.
+- **Errores:**
+  - `404 Not Found`: El usuario no existe o está desactivado.
+
+---
+
 ## Artículos de un usuario
 
 ### Recuperar los artículos publicados por un usuario
@@ -189,17 +245,23 @@
         "id": 1,
         "titulo": "Cazadora vaquera vintage",
         "descripcion": "Cazadora vaquera azul clásico, apenas usada.",
-        "precio": 25.50,
+        "precio": "25.50",
         "talla": "M",
         "genero": "UNISEX",
+        "marca": "Levi's",
         "estado_conservacion": "COMO_NUEVO",
-        "estado_publicacion": "PUBLICADO",
+        "estado": "PUBLICADO",
+        "publicado_en": "2026-11-20T10:15:00.000Z",
+        "categoria_id": 1,
+        "categoria_nombre": "Chaquetas",
         "vendedor_id": 5,
-        "categoria_id": 1
+        "fotos": [
+          { "id": 1, "imagen": "http://localhost:3000/images/cazadora.jpg" }
+        ]
       }
     ]
   }
   ```
-- **Nota:** La consulta obtiene todos los artículos asociados al usuario. Según el controlador y modelo actuales, no aplica internamente un filtro adicional por `estado_publicacion`.
+- **Notas:** solo devuelve artículos en estado `PUBLICADO`, del más reciente al más antiguo, con `categoria_nombre` y el array `fotos`. Si el usuario está desactivado, la lista llega vacía. Para ver todos los estados de los artículos propios, usa `GET /api/articulos/propios`.
 - **Errores:**
   - `404 Not Found`: El usuario identificado por `:id` no existe.

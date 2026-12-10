@@ -36,7 +36,8 @@ VALUES
 
 INSERT INTO articulos
 (titulo, descripcion, precio, talla, genero, marca,
-estado_conservacion, estado, categoria_id, vendedor_id, comprador_id)
+estado_conservacion, estado, categoria_id, vendedor_id, comprador_id,
+publicado_en, vendido_en)
 VALUES
 
 ('Camiseta Nike Negra','Camiseta deportiva talla M',20.00,'M','UNISEX','Nike','COMO_NUEVO','PUBLICADO',1,1,NULL),
@@ -45,23 +46,24 @@ VALUES
 ('Chaqueta Zara','Ideal para invierno',40.00,'M','M','Zara','COMO_NUEVO','PUBLICADO',4,4,NULL),
 ('Sudadera Puma','Color gris oscuro',25.00,'L','UNISEX','Puma','BUEN_ESTADO','PUBLICADO',5,5,NULL),
 
-('Camiseta Vans','Color vino talla M',18.00,'M','UNISEX','Vans','BUEN_ESTADO','PUBLICADO',1,1,NULL),
-('Pantalon Pull&Bear','Slim fit negro',22.00,'M','H','Pull&Bear','COMO_NUEVO','PUBLICADO',2,2,NULL),
-('Converse Chuck Taylor','Clasicos negros',38.00,'UNICA','UNISEX','Converse','BUEN_ESTADO','PUBLICADO',3,3,NULL),
-('Chaqueta Denim','Mezclilla azul vintage',30.00,'L','UNISEX','Levis','ACEPTABLE','PUBLICADO',4,4,NULL),
-('Sudadera Champion','Oversize azul',28.00,'XL','UNISEX','Champion','COMO_NUEVO','PUBLICADO',5,5,NULL),
+('Camiseta Vans','Color vino talla M',18.00,'M','UNISEX','Vans','BUEN_ESTADO','PUBLICADO',1,1,NULL,'2026-09-19 14:30:00',NULL),
+('Pantalon Pull&Bear','Slim fit negro',22.00,'M','H','Pull&Bear','COMO_NUEVO','PUBLICADO',2,2,NULL,'2026-10-04 12:10:00',NULL),
+('Converse Chuck Taylor','Clasicos negros',38.00,'UNICA','UNISEX','Converse','BUEN_ESTADO','PUBLICADO',3,3,NULL,'2026-10-18 19:00:00',NULL),
+('Chaqueta Denim','Mezclilla azul vintage',30.00,'L','UNISEX','Levis','ACEPTABLE','PUBLICADO',4,4,NULL,'2026-11-03 13:25:00',NULL),
+('Sudadera Champion','Oversize azul',28.00,'XL','UNISEX','Champion','COMO_NUEVO','PUBLICADO',5,5,NULL,'2026-11-16 17:45:00',NULL),
 
-('Camiseta Adidas','Training mujer',19.00,'S','M','Adidas','NUEVO','PUBLICADO',1,1,NULL),
-('Jeans Bershka','Skinny fit',16.00,'S','M','Bershka','BUEN_ESTADO','PUBLICADO',2,2,NULL),
-('Nike Air Max','Seminuevos',70.00,'UNICA','UNISEX','Nike','COMO_NUEVO','PUBLICADO',3,3,NULL),
-('North Face Rain','Impermeable negra',85.00,'XL','UNISEX','North Face','BUEN_ESTADO','PUBLICADO',4,4,NULL),
-('Sudadera Reebok','Azul marino',20.00,'M','UNISEX','Reebok','ACEPTABLE','PUBLICADO',5,5,NULL),
+('Camiseta Adidas','Training mujer',19.00,'S','M','Adidas','NUEVO','PUBLICADO',1,1,NULL,'2026-11-28 11:00:00',NULL),
+('Jeans Bershka','Skinny fit',16.00,'S','M','Bershka','BUEN_ESTADO','PUBLICADO',2,2,NULL,'2026-12-03 15:20:00',NULL),
+('Nike Air Max','Seminuevos',70.00,'UNICA','UNISEX','Nike','COMO_NUEVO','PUBLICADO',3,3,NULL,'2026-12-07 18:10:00',NULL),
 
-('Polo Lacoste','Original verde',45.00,'M','H','Lacoste','COMO_NUEVO','PUBLICADO',9,1,NULL),
-('Vestido Mango','Rojo elegante',30.00,'S','M','Mango','BUEN_ESTADO','PUBLICADO',7,2,NULL),
-('Botines Zara','Cuero negro',42.00,'UNICA','M','Zara','COMO_NUEVO','PUBLICADO',3,3,NULL),
-('Traje Hugo Boss','Traje formal negro',90.00,'XL','H','Hugo Boss','ACEPTABLE','PUBLICADO',9,4,NULL),
-('Chaqueta Vintage 90s','Coleccion retro',25.00,'L','UNISEX','Vintage','BUEN_ESTADO','PUBLICADO',10,5,NULL);
+('North Face Rain','Impermeable negra',85.00,'XL','UNISEX','North Face','BUEN_ESTADO','VENDIDO',4,4,2,'2026-07-05 09:30:00','2026-07-20 18:00:00'),
+('Sudadera Reebok','Azul marino',20.00,'M','UNISEX','Reebok','ACEPTABLE','VENDIDO',5,5,3,'2026-08-03 12:00:00','2026-08-19 16:15:00'),
+('Polo Lacoste','Original verde',45.00,'M','H','Lacoste','COMO_NUEVO','VENDIDO',9,1,5,'2026-09-02 10:45:00','2026-09-22 19:30:00'),
+('Vestido Mango','Rojo elegante',30.00,'S','M','Mango','BUEN_ESTADO','VENDIDO',7,2,1,'2026-10-06 14:00:00','2026-10-25 11:50:00'),
+('Botines Zara','Cuero negro',42.00,'UNICA','M','Zara','COMO_NUEVO','VENDIDO',3,3,2,'2026-11-04 16:20:00','2026-11-21 13:10:00'),
+('Traje Hugo Boss','Traje formal negro',90.00,'XL','H','Hugo Boss','ACEPTABLE','VENDIDO',9,4,3,'2026-11-25 11:30:00','2026-12-05 17:40:00'),
+
+('Chaqueta Vintage 90s','Coleccion retro',25.00,'L','UNISEX','Vintage','BUEN_ESTADO','RETIRADO',10,5,NULL,'2026-11-22 10:00:00',NULL);
 
 INSERT INTO conversaciones (articulo_id, comprador_id, vendedor_id) VALUES
 (1,2,1),
@@ -213,6 +215,16 @@ INSERT INTO mensajes (mensaje, conversacion_id, emisor_id) VALUES
 -- ('RETIRAR_ARTICULO','Articulo eliminado',3,2),
 -- ('REABRIR_REPORTE','Pendiente',4,2),
 -- ('CIERRE_SIN_INFRACCION','Incumplimiento',5,2);
+
+INSERT INTO reportes
+(motivo, detalle, estado, usuario_reportado_id, emisor_id, articulo_id)
+VALUES
+('Articulo falso','No coincide con fotos','REVISADO',NULL,4,20);
+
+INSERT INTO moderaciones
+(accion, detalle, reporte_id, moderador_id)
+VALUES
+('RETIRAR_ARTICULO','Articulo retirado tras revisar reporte',1,2);
 
 INSERT INTO notificaciones
 (titulo,mensaje,usuario_id)

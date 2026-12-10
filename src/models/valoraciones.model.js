@@ -4,11 +4,22 @@ import db from '../config/db.js';
  * Obtiene todas las valoraciones recibidas por un usuario.
  *
  * @param {number|string} id - Identificador del usuario receptor.
- * @returns {Promise<Object[]>} Lista de valoraciones recibidas por el usuario.
+ * @returns {Promise<Object[]>} Lista de valoraciones recibidas por el usuario, de la más reciente
+ *   a la más antigua, con `emisor_username` y `emisor_foto` (null si el emisor ya no existe).
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerValoraciones = async (id) => {
-    const [result] = await db.execute('SELECT valoraciones.*, usuarios.username AS emisor_username, usuarios.foto AS emisor_foto FROM second_loop_db.valoraciones JOIN usuarios ON valoraciones.emisor_id = usuarios.id WHERE receptor_id = ?', [id]);
+    // LEFT JOIN: si el emisor borró su cuenta (emisor_id NULL) la valoración se sigue
+    // devolviendo, con emisor_username y emisor_foto a null. El front calcula la media
+    // con esta lista completa, así que no debe perderse ninguna. Sin paginar.
+    const [result] = await db.execute(
+        `SELECT v.*, u.username AS emisor_username, u.foto AS emisor_foto
+          FROM valoraciones v
+          LEFT JOIN usuarios u ON u.id = v.emisor_id
+         WHERE v.receptor_id = ?
+         ORDER BY v.creado_en DESC`,
+        [id]
+    );
     return result;
 }
 
@@ -20,7 +31,14 @@ const obtenerValoraciones = async (id) => {
  * @throws {Error} Si ocurre un error al ejecutar la consulta.
  */
 const obtenerValoracionPorId = async (id) => {
-    const [result] = await db.execute('SELECT valoraciones.*, usuarios.username AS emisor_username, usuarios.foto AS emisor_foto FROM second_loop_db.valoraciones JOIN usuarios ON valoraciones.emisor_id = usuarios.id WHERE id = ?', [id])
+    // v.id: con el JOIN, `id` a secas es ambiguo (valoraciones.id y usuarios.id).
+    const [result] = await db.execute(
+        `SELECT v.*, u.username AS emisor_username, u.foto AS emisor_foto
+          FROM valoraciones v
+          LEFT JOIN usuarios u ON u.id = v.emisor_id
+         WHERE v.id = ?`,
+        [id]
+    )
     if (result.length === 0) return null;
     return result[0]
 }
