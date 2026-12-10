@@ -39,11 +39,12 @@ INSERT INTO articulos
 estado_conservacion, estado, categoria_id, vendedor_id, comprador_id,
 publicado_en, vendido_en)
 VALUES
-('Camiseta Nike Negra','Camiseta deportiva talla M',20.00,'M','UNISEX','Nike','COMO_NUEVO','PUBLICADO',1,1,NULL,'2026-07-10 10:15:00',NULL),
-('Jeans Levis 501','Vaquero clasico azul',35.00,'L','H','Levis','BUEN_ESTADO','PUBLICADO',2,2,NULL,'2026-07-24 16:40:00',NULL),
-('Adidas Running','Zapatillas deportivas blancas',50.00,'UNICA','UNISEX','Adidas','NUEVO','PUBLICADO',3,3,NULL,'2026-08-08 11:20:00',NULL),
-('Chaqueta Zara','Ideal para invierno',40.00,'M','M','Zara','COMO_NUEVO','PUBLICADO',4,4,NULL,'2026-08-21 18:05:00',NULL),
-('Sudadera Puma','Color gris oscuro',25.00,'L','UNISEX','Puma','BUEN_ESTADO','PUBLICADO',5,5,NULL,'2026-09-05 09:50:00',NULL),
+
+('Camiseta Nike Negra','Camiseta deportiva talla M',20.00,'M','UNISEX','Nike','COMO_NUEVO','PUBLICADO',1,1,NULL),
+('Jeans Levis 501','Vaquero clasico azul',35.00,'L','H','Levis','BUEN_ESTADO','PUBLICADO',2,2,NULL),
+('Adidas Running','Zapatillas deportivas blancas',50.00,'UNICA','UNISEX','Adidas','NUEVO','PUBLICADO',3,3,NULL),
+('Chaqueta Zara','Ideal para invierno',40.00,'M','M','Zara','COMO_NUEVO','PUBLICADO',4,4,NULL),
+('Sudadera Puma','Color gris oscuro',25.00,'L','UNISEX','Puma','BUEN_ESTADO','PUBLICADO',5,5,NULL),
 
 ('Camiseta Vans','Color vino talla M',18.00,'M','UNISEX','Vans','BUEN_ESTADO','PUBLICADO',1,1,NULL,'2026-09-19 14:30:00',NULL),
 ('Pantalon Pull&Bear','Slim fit negro',22.00,'M','H','Pull&Bear','COMO_NUEVO','PUBLICADO',2,2,NULL,'2026-10-04 12:10:00',NULL),

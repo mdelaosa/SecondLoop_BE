@@ -13,13 +13,13 @@ const obtenerReportePorId = async(id) => {
 const obtenerReportePorUsuarioReportadoId = async(id) => {
     const [result] = await db.execute('SELECT * FROM reportes WHERE usuario_reportado_id = ? AND estado = "EN_REVISION"', [id]);
     if (result.length === 0 ) return [];
-    return result[0]
+    return result
 }
 
 const obtenerReportePorArticuloId = async(id) => {
     const [result] = await db.execute('SELECT * FROM reportes WHERE articulo_id = ? AND estado = "EN_REVISION"', [id]);
     if (result.length === 0 ) return [];
-    return result[0]
+    return result
 }
 
 const obtenerReportesPorEstado = async(filtros = {}) => {
