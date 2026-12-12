@@ -55,12 +55,14 @@ Las rutas de moderación permiten registrar las acciones realizadas sobre un rep
         "detalle": "Caso abierto",
         "creado_en": "2026-11-30T20:30:00.000Z",
         "reporte_id": 2,
-        "moderador_id": 2
+        "moderador_id": 2,
+        "responsable_nombre": "Ana García",
+        "responsable_rol": "MODERADOR"
       }
     ]
   }
   ```
-- **Comportamiento:** El historial contiene únicamente las moderaciones asociadas al `reporte_id` indicado.
+- **Comportamiento:** El historial contiene únicamente las moderaciones asociadas al `reporte_id` indicado. `responsable_nombre` y `responsable_rol` reflejan los datos actuales del usuario que registró cada acción.
 - **Errores:**
   - `401 Unauthorized`: No se proporcionó un token.
   - `403 Forbidden`: El usuario autenticado no tiene rol `ADMINISTRADOR` o `MODERADOR`, o el token no es válido.
