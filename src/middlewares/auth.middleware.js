@@ -23,7 +23,15 @@ const authToken = async (req, res, next) => {
     try{
         data = jwt.verify(token, process.env.JWT_SECRET);
     } catch (error) {
-        return res.status(403).json({ message: 'Token de autenticación inválido' });
+    if (error.name === 'TokenExpiredError') {
+        return res.status(401).json({
+            message: 'El token de autenticación ha expirado'
+        });
+    }
+
+    return res.status(401).json({
+        message: 'Token de autenticación inválido'
+    });
     }
     
     const usuario = await obtenerUsuarioPorId(data.id);
@@ -32,7 +40,7 @@ const authToken = async (req, res, next) => {
     }
 
     if (usuario.esta_activo === 0) {
-        return res.status(404).json({ message: 'Usuario no activo' });
+        return res.status(401).json({ message: 'Usuario no activo' });
     }
     
     req.usuario = usuario;
