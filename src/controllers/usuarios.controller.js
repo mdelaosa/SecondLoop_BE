@@ -1,3 +1,5 @@
+import { unlink } from 'node:fs/promises';
+
 import { obtenerUsuarioPorId, obtenerPerfilPublico, obtenerUsuarios, actualizarUsuario, borrarUsuario, cambiarEstado, cambiarRol, obtenerArticulos } from '../models/usuarios.model.js';
 
 /**
@@ -23,6 +25,9 @@ const perfil = async (req, res) => {
 /**
  * Actualiza los datos editables del perfil del usuario autenticado.
  *
+ * Acepta JSON (con `foto` como URL o null) o multipart con la imagen nueva en el campo
+ * `imagenes`; en ese caso `foto` pasa a ser la URL de la imagen guardada.
+ *
  * @param {import('express').Request} req - Solicitud HTTP con el identificador del usuario y los datos a actualizar.
  * @param {import('express').Response} res - Respuesta HTTP con el perfil actualizado.
  * @returns {Promise<void>} Finaliza la respuesta HTTP después de actualizar y consultar el perfil.
@@ -30,8 +35,22 @@ const perfil = async (req, res) => {
  */
 const actualizarPerfil = async (req, res) => {
     const { id } = req.usuario;
-    const { nombre, apellidos, username, email, foto } = req.body;
-    await actualizarUsuario(id, { nombre, apellidos, username, email, foto });
+    const { nombre, apellidos, username, email } = req.body;
+    let { foto } = req.body;
+
+    if (req.file) {
+        const baseUrl = `${req.protocol}://${req.get('host')}`;
+        foto = `${baseUrl}/images/${req.file.filename}`;
+    }
+
+    try {
+        await actualizarUsuario(id, { nombre, apellidos, username, email, foto });
+    } catch (error) {
+        if (req.file && req.file.path) {
+            await unlink(req.file.path);
+        }
+        throw new Error( error.message );
+    }
     const usuario = await obtenerUsuarioPorId(id);
     res.json({ message: 'Perfil actualizado correctamente' , usuario});
 }
