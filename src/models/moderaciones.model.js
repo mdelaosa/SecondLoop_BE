@@ -6,7 +6,15 @@ const registrarModeracion = async ({accion, detalle, reporte_id, moderador_id}) 
 }
 
 const obtenerHistorialDeModeracionPorId = async (reporte_id) => {
-    const [result] = await db.execute('SELECT * FROM moderaciones WHERE reporte_id = ?', [reporte_id]);
+    const [result] = await db.execute(
+        `SELECT m.*,
+            CONCAT_WS(' ', NULLIF(TRIM(u.nombre), ''), NULLIF(TRIM(u.apellidos), '')) AS responsable_nombre,
+            u.rol AS responsable_rol
+        FROM moderaciones m
+        LEFT JOIN usuarios u ON u.id = m.moderador_id
+        WHERE m.reporte_id = ?`,
+        [reporte_id]
+    );
     return result;
 }
 
