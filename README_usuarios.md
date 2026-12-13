@@ -265,3 +265,7 @@
 - **Notas:** solo devuelve artículos en estado `PUBLICADO`, del más reciente al más antiguo, con `categoria_nombre` y el array `fotos`. Si el usuario está desactivado, la lista llega vacía. Para ver todos los estados de los artículos propios, usa `GET /api/articulos/propios`.
 - **Errores:**
   - `404 Not Found`: El usuario identificado por `:id` no existe.
+  
+---
+
+[⬅️ Volver al índice principal](./README.md)

@@ -114,3 +114,7 @@ El middleware de autenticación verifica el token, recupera el usuario asociado 
 - `403 Forbidden`: El token no es válido o ha caducado.
 - `404 Not Found`: El usuario asociado al token no existe.
 - `404 Not Found`: El usuario asociado al token está desactivado.
+
+---
+
+[⬅️ Volver al índice principal](./README.md)

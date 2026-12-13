@@ -1,0 +1,35 @@
+// Requests to test the API from VS Code (REST Client extension)
+@baseUrl = http://localhost:3000
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3MTY2MDg1LCJleHAiOjE3OTcxODA0ODV9.BOEi-AjpgueHC1nS6lSZGoLAxRsbZ0TeRIZ_t0dt-_Y
+### ==========================================
+### CATEGORIAS
+### ==========================================
+
+### GET categorias
+GET {{baseUrl}}/api/categorias
+
+### GET By ID
+GET {{baseUrl}}/api/categorias/2
+
+### POST categoria (ADMINISTRADOR)
+POST {{baseUrl}}/api/categorias
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "nombre": "categoria_nueva"
+}
+
+### PUT categoria
+PUT {{baseUrl}}/api/categorias/2
+Authorization: {{token}}
+Content-Type: application/json
+
+{
+    "nombre": "categoria_nueva2"
+}
+
+### DELETE categoria
+DELETE {{baseUrl}}/api/categorias/2
+Authorization: {{token}}
+

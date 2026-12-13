@@ -110,3 +110,7 @@
   - `403 Forbidden`: El usuario autenticado no tiene rol `ADMINISTRADOR` o `MODERADOR`, o el token no es válido.
   - `404 Not Found`: El reporte identificado por `:id` no existe.
   - `500 Internal Server Error`: Error al actualizar el estado del reporte.
+  
+---
+
+[⬅️ Volver al índice principal](./README.md)

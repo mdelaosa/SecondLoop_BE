@@ -39,7 +39,7 @@ INSERT INTO articulos
 estado_conservacion, estado, categoria_id, vendedor_id, comprador_id,
 publicado_en, vendido_en)
 VALUES
-('Camiseta Nike Negra','Camiseta deportiva talla M',20.00,'M','UNISEX','Nike','COMO_NUEVO','PUBLICADO',1,1,NULL,'2026-07-10 10:15:00',NULL),
+('Camiseta Nike Negra','Camiseta deportiva talla M',20.00,'M','UNISEX','Nike','COMO_NUEVO','EN_REVISION',1,1,NULL,'2026-07-10 10:15:00',NULL),
 ('Jeans Levis 501','Vaquero clasico azul',35.00,'L','H','Levis','BUEN_ESTADO','PUBLICADO',2,2,NULL,'2026-07-24 16:40:00',NULL),
 ('Adidas Running','Zapatillas deportivas blancas',50.00,'UNICA','UNISEX','Adidas','NUEVO','PUBLICADO',3,3,NULL,'2026-08-08 11:20:00',NULL),
 ('Chaqueta Zara','Ideal para invierno',40.00,'M','M','Zara','COMO_NUEVO','PUBLICADO',4,4,NULL,'2026-08-21 18:05:00',NULL),
@@ -62,7 +62,8 @@ VALUES
 ('Botines Zara','Cuero negro',42.00,'UNICA','M','Zara','COMO_NUEVO','VENDIDO',3,3,2,'2026-11-04 16:20:00','2026-11-21 13:10:00'),
 ('Traje Hugo Boss','Traje formal negro',90.00,'XL','H','Hugo Boss','ACEPTABLE','VENDIDO',9,4,3,'2026-11-25 11:30:00','2026-12-05 17:40:00'),
 
-('Chaqueta Vintage 90s','Coleccion retro',25.00,'L','UNISEX','Vintage','BUEN_ESTADO','RETIRADO',10,5,NULL,'2026-11-22 10:00:00',NULL);
+('Chaqueta Vintage 90s','Coleccion retro',25.00,'L','UNISEX','Vintage','BUEN_ESTADO','RETIRADO',10,5,NULL,'2026-11-22 10:00:00',NULL),
+('Abrigo Plumón','Abrigo plumón beige',50.00,'S','M','Zara','NUEVO','PUBLICADO',4,4,NULL,'2026-12-13 11:00:00',NULL);
 
 INSERT INTO conversaciones (articulo_id, comprador_id, vendedor_id) VALUES
 (1,2,1),
@@ -132,7 +133,9 @@ INSERT INTO fotos (imagen, articulo_id) VALUES
 ('http://localhost:3000/images/articulo17.jpg',17),
 ('http://localhost:3000/images/articulo18.jpg',18),
 ('http://localhost:3000/images/articulo19.jpg',19),
-('http://localhost:3000/images/articulo20.jpg',20);
+('http://localhost:3000/images/articulo20.jpg',20),
+('http://localhost:3000/images/articulo21_1.jpg',21),
+('http://localhost:3000/images/articulo21_2.jpg',21);
 
 INSERT INTO mensajes (mensaje, conversacion_id, emisor_id) VALUES
 
@@ -218,7 +221,8 @@ INSERT INTO mensajes (mensaje, conversacion_id, emisor_id) VALUES
 INSERT INTO reportes
 (motivo, detalle, estado, usuario_reportado_id, emisor_id, articulo_id)
 VALUES
-('Articulo falso','No coincide con fotos','REVISADO',NULL,4,20);
+('Articulo falso','No coincide con fotos','REVISADO',NULL,4,20),
+('Spam','Publicaciones repetidas','EN_REVISION',NULL,2,1);
 
 INSERT INTO moderaciones
 (accion, detalle, reporte_id, moderador_id)

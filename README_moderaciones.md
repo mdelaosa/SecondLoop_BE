@@ -68,3 +68,7 @@ Las rutas de moderación permiten registrar las acciones realizadas sobre un rep
   - `403 Forbidden`: El usuario autenticado no tiene rol `ADMINISTRADOR` o `MODERADOR`, o el token no es válido.
   - `404 Not Found`: El reporte identificado por `:id` no existe.
   - `500 Internal Server Error`: Error al consultar el historial.
+  
+---
+
+[⬅️ Volver al índice principal](./README.md)
