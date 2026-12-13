@@ -1,6 +1,14 @@
 import { selectById, selectByNombre } from "../models/categorias.model.js";
 
-// Middleware que comprueba si el idCategoria es válido y existe en la BD
+/**
+ * Comprueba que el parámetro `idCategoria` sea un número válido y exista en la base de datos.
+ * Si existe, adjunta la categoría encontrada en `req.categoria`.
+ *
+ * @param {import('express').Request} req - Solicitud HTTP que contiene `idCategoria` en `req.params`.
+ * @param {import('express').Response} res - Respuesta HTTP utilizada para devolver errores `400` o `404`.
+ * @param {import('express').NextFunction} next - Función que continúa con el siguiente middleware o controlador.
+ * @returns {Promise<void>} Continúa la ejecución si el ID es válido o responde con un error.
+ */
 const checkId = async (req, res, next) => {
     const { idCategoria } = req.params;
 
@@ -27,7 +35,15 @@ const checkId = async (req, res, next) => {
     }
 };
 
-// Middleware que valida que el nombre venga relleno y no esté duplicado
+/**
+ * Valida que el campo `nombre` de la categoría esté presente y no esté duplicado en la base de datos.
+ * Limpia espacios en blanco en `req.body.nombre` antes de continuar.
+ *
+ * @param {import('express').Request} req - Solicitud HTTP con `nombre` en `req.body` y opcionalmente `idCategoria` en `req.params`.
+ * @param {import('express').Response} res - Respuesta HTTP utilizada para rechazar nombres vacíos o duplicados (`400`).
+ * @param {import('express').NextFunction} next - Función que continúa con el siguiente middleware o controlador.
+ * @returns {Promise<void>} Continúa la ejecución si la validación es correcta o devuelve un error.
+ */
 const validarCategoria = async (req, res, next) => {
     const { nombre } = req.body || {};
     const { idCategoria } = req.params;

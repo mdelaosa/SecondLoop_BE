@@ -6,7 +6,6 @@ import { getEstadisticas } from '../controllers/estadisticas.controller.js';
 
 const router = Router();
 
-// GET /api/estadisticas (Privado - Solo ADMIN)
 router.get('/', authToken, checkRol(['ADMINISTRADOR']), getEstadisticas);
 
 export default router;
