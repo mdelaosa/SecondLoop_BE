@@ -100,6 +100,24 @@ const selectPropios = async (vendedorId, estado = null) => {
     return articulos;
 };
 
+const selectComprados = async (compradorId) => {
+    const [articulos] = await db.execute(
+        `SELECT a.id, a.titulo, a.precio, a.talla, a.genero, a.marca,
+            a.estado_conservacion, a.estado, c.nombre AS categoria_nombre
+        FROM articulos a
+        INNER JOIN categorias c ON a.categoria_id = c.id
+        WHERE a.comprador_id = ?
+        ORDER BY a.vendido_en DESC, a.id DESC`,
+        [compradorId]
+    );
+
+    for (const articulo of articulos) {
+        articulo.fotos = await selectFotosByArticulo(articulo.id);
+    }
+
+    return articulos;
+};
+
 // Obtiene un artículo por ID incluyendo datos del vendedor, categoría y su array de fotos
 
 const selectById = async (idArticulo) => {
@@ -264,4 +282,4 @@ const conmutaFavorito = async (usuarioId, idArticulo) => {
     }
 };
 
-export { selectAll, selectById, selectPropios, insert, updateById, updateEstadoById, comprarById, deleteById, selectFotosByArticulo, insertFotos, deleteFotoById, selectFavoritosByUsuario, conmutaFavorito};
+export { selectAll, selectById, selectPropios, selectComprados, insert, updateById, updateEstadoById, comprarById, deleteById, selectFotosByArticulo, insertFotos, deleteFotoById, selectFavoritosByUsuario, conmutaFavorito};

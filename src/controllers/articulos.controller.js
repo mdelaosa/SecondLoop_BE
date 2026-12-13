@@ -1,4 +1,4 @@
-import { selectAll, selectById, selectPropios, insert, updateById, updateEstadoById, comprarById, deleteById,
+import { selectAll, selectById, selectPropios, selectComprados, insert, updateById, updateEstadoById, comprarById, deleteById,
     insertFotos, deleteFotoById, selectFavoritosByUsuario, conmutaFavorito} from '../models/articulos.model.js';
 import { insertarNotificacion } from '../models/notificaciones.model.js';
 import { obtenerIo } from '../socket/index.js';
@@ -14,7 +14,8 @@ const getAll = async (req, res, next) => {
 };
 
 const getById = async (req, res) => {
-    return res.json(req.articulo);
+    const { comprador_id, ...articuloPublico } = req.articulo;
+    return res.json(articuloPublico);
 };
 
 const create = async (req, res, next) => {
@@ -55,6 +56,16 @@ const getPropios = async (req, res, next) => {
 
     try {
         const articulos = await selectPropios(req.usuario.id, estado);
+        return res.json(articulos);
+    } catch (error) {
+        next(error);
+    }
+};
+
+const getComprados = async (req, res, next) => {
+    try {
+        const articulos = await selectComprados(req.usuario.id);
+        res.set('Cache-Control', 'private, no-store');
         return res.json(articulos);
     } catch (error) {
         next(error);
@@ -189,4 +200,4 @@ const toggleFavorito = async (req, res, next) => {
     }
 };
 
-export { getAll, getById, getPropios, create, edit, updateEstado, comprar, remove, addFotos, removeFoto, getFavoritos, toggleFavorito};
+export { getAll, getById, getPropios, getComprados, create, edit, updateEstado, comprar, remove, addFotos, removeFoto, getFavoritos, toggleFavorito};
