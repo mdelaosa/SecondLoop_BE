@@ -100,6 +100,24 @@ const selectPropios = async (vendedorId, estado = null) => {
     return articulos;
 };
 
+const selectComprados = async (compradorId) => {
+    const [articulos] = await db.execute(
+        `SELECT a.id, a.titulo, a.precio, a.talla, a.genero, a.marca,
+            a.estado_conservacion, a.estado, c.nombre AS categoria_nombre
+        FROM articulos a
+        INNER JOIN categorias c ON a.categoria_id = c.id
+        WHERE a.comprador_id = ?
+        ORDER BY a.vendido_en DESC, a.id DESC`,
+        [compradorId]
+    );
+
+    for (const articulo of articulos) {
+        articulo.fotos = await selectFotosByArticulo(articulo.id);
+    }
+
+    return articulos;
+};
+
 // Obtiene un artículo por ID incluyendo datos del vendedor, categoría y su array de fotos
 
 const selectById = async (idArticulo) => {
@@ -168,6 +186,18 @@ const updateEstadoById = async (idArticulo, { estado, comprador_id = null }) => 
         : [estado, idArticulo];
 
     const [result] = await db.execute(sql, params);
+    return result;
+};
+
+// Marca el artículo como VENDIDO al comprador indicado.
+// El WHERE estado = 'PUBLICADO' hace la compra atómica: si dos usuarios compran a la vez,
+// solo uno actualiza la fila (affectedRows = 1) y el otro recibe 0.
+
+const comprarById = async (idArticulo, compradorId) => {
+    const [result] = await db.execute(
+        "UPDATE articulos SET estado = 'VENDIDO', comprador_id = ?, vendido_en = NOW() WHERE id = ? AND estado = 'PUBLICADO'",
+        [compradorId, idArticulo]
+    );
     return result;
 };
 
@@ -252,4 +282,4 @@ const conmutaFavorito = async (usuarioId, idArticulo) => {
     }
 };
 
-export { selectAll, selectById, selectPropios, insert, updateById, updateEstadoById, deleteById, selectFotosByArticulo, insertFotos, deleteFotoById, selectFavoritosByUsuario, conmutaFavorito};
+export { selectAll, selectById, selectPropios, selectComprados, insert, updateById, updateEstadoById, comprarById, deleteById, selectFotosByArticulo, insertFotos, deleteFotoById, selectFavoritosByUsuario, conmutaFavorito};

@@ -57,6 +57,28 @@ const checkPropietario = (req, res, next) => {
 };
 
 /**
+ * Comprueba que el usuario autenticado pueda comprar el artículo: rol `USUARIO`,
+ * no es el vendedor y el artículo está `PUBLICADO`.
+ *
+ * @param {import('express').Request} req - Solicitud HTTP que contiene `req.articulo` y `req.usuario`.
+ * @param {import('express').Response} res - Respuesta HTTP utilizada para devolver `403` (rol o propietario) o `409` (no disponible).
+ * @param {import('express').NextFunction} next - Función que continúa con el siguiente middleware o controlador.
+ * @returns {void} Continúa la ejecución si puede comprar o devuelve un error.
+ */
+const checkPuedeComprar = (req, res, next) => {
+    if (req.usuario.rol !== ROLES.USUARIO) {
+        return res.status(403).json({ message: 'Solo los usuarios pueden comprar artículos.' });
+    }
+    if (req.articulo.vendedor_id === req.usuario.id) {
+        return res.status(403).json({ message: 'No puedes comprar tu propio artículo.' });
+    }
+    if (req.articulo.estado !== ESTADO_ARTICULO.PUBLICADO) {
+        return res.status(409).json({ message: 'Este artículo ya no está disponible.' });
+    }
+    next();
+};
+
+/**
  * Verifica que el usuario autenticado sea el propietario del artículo o tenga rol `MODERADOR` o `ADMINISTRADOR`.
  *
  * @param {import('express').Request} req - Solicitud HTTP que contiene `req.articulo` y `req.usuario`.
@@ -208,4 +230,4 @@ const validarFotos = (req, res, next) => {
     next();
 };
 
-export { checkId, checkPropietario, checkPropietarioAdminMod, validarArticulo, validarEstadoArticulo, validarFotos };
+export { checkId, checkPropietario, checkPropietarioAdminMod, validarArticulo, validarEstadoArticulo, validarFotos, checkPuedeComprar };

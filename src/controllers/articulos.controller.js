@@ -1,5 +1,8 @@
-import { selectAll, selectById, selectPropios, insert, updateById, updateEstadoById, deleteById,
+import { selectAll, selectById, selectPropios, selectComprados, insert, updateById, updateEstadoById, comprarById, deleteById,
     insertFotos, deleteFotoById, selectFavoritosByUsuario, conmutaFavorito} from '../models/articulos.model.js';
+import { insertarNotificacion } from '../models/notificaciones.model.js';
+import { obtenerIo } from '../socket/index.js';
+import { EVENTOS } from '../socket/eventos.js';
 
 const getAll = async (req, res, next) => {
     try {
@@ -11,7 +14,8 @@ const getAll = async (req, res, next) => {
 };
 
 const getById = async (req, res) => {
-    return res.json(req.articulo);
+    const { comprador_id, ...articuloPublico } = req.articulo;
+    return res.json(articuloPublico);
 };
 
 const create = async (req, res, next) => {
@@ -58,6 +62,16 @@ const getPropios = async (req, res, next) => {
     }
 };
 
+const getComprados = async (req, res, next) => {
+    try {
+        const articulos = await selectComprados(req.usuario.id);
+        res.set('Cache-Control', 'private, no-store');
+        return res.json(articulos);
+    } catch (error) {
+        next(error);
+    }
+};
+
 const edit = async (req, res, next) => {
     const { idArticulo } = req.params;
 
@@ -84,6 +98,35 @@ const updateEstado = async (req, res, next) => {
         if (error.code === 'ER_NO_REFERENCED_ROW_2') {
             return res.status(400).json({ message: 'El comprador_id indicado no existe.' });
         }
+        next(error);
+    }
+};
+
+// Compra de un artículo: pasa a VENDIDO con el usuario autenticado como comprador
+// y avisa al vendedor con una notificación (y en tiempo real por el socket).
+
+const comprar = async (req, res, next) => {
+    const { idArticulo } = req.params;
+    const { vendedor_id, titulo } = req.articulo;
+
+    try {
+        const result = await comprarById(idArticulo, req.usuario.id);
+        if (result.affectedRows === 0) {
+            return res.status(409).json({ message: 'Este artículo ya no está disponible.' });
+        }
+
+        await insertarNotificacion({
+            titulo: '¡Has vendido un artículo!',
+            mensaje: `Han comprado tu artículo "${titulo}".`,
+            usuario_id: vendedor_id,
+            tipo: 'VENTA',
+            referencia_id: Number(idArticulo)
+        });
+        obtenerIo().to(`usuario:${vendedor_id}`).emit(EVENTOS.NOTIFICACION_NUEVA);
+
+        const articuloActualizado = await selectById(idArticulo);
+        return res.json(articuloActualizado);
+    } catch (error) {
         next(error);
     }
 };
@@ -157,4 +200,4 @@ const toggleFavorito = async (req, res, next) => {
     }
 };
 
-export { getAll, getById, getPropios, create, edit, updateEstado, remove, addFotos, removeFoto, getFavoritos, toggleFavorito};
+export { getAll, getById, getPropios, getComprados, create, edit, updateEstado, comprar, remove, addFotos, removeFoto, getFavoritos, toggleFavorito};
