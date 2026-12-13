@@ -42,7 +42,8 @@ Si falta o no es válido, la respuesta es `401` con uno de estos mensajes:
       "vendedor_id": 1,
       "articulo_titulo": "Camiseta Nike Negra",
       "interlocutor_username": "anam",
-      "ultimo_mensaje_en": "2026-12-10T10:35:00.000Z"
+      "ultimo_mensaje_en": "2026-12-10T10:35:00.000Z",
+      "ultimo_mensaje_sin_leer": 1
     }
   ]
 }
@@ -50,6 +51,19 @@ Si falta o no es válido, la respuesta es `401` con uno de estos mensajes:
 
 `interlocutor_username` es el username del **otro** participante y `ultimo_mensaje_en` es `null`
 cuando la conversación todavía no tiene mensajes.
+
+`ultimo_mensaje_sin_leer` vale **1** solo si el último mensaje lo envió la otra persona y sigue sin
+leer; en cualquier otro caso vale **0** (incluida una conversación sin mensajes). Sirve para pintar
+el punto de "no leído" en la bandeja sin tener que abrir cada hilo.
+
+### Mensajes sin leer
+
+Hay dos reglas que se mueven juntas:
+
+1. Al consultar el historial (`GET /:id/mensajes`), los mensajes **recibidos** de ese hilo se marcan
+   como leídos (`leido_en` con fecha). Los que envió el propio usuario no se tocan.
+2. Marcar una **notificación** como leída **no** cambia el estado de los mensajes: son dos relojes
+   distintos, aunque el aviso hable del mismo mensaje.
 
 ---
 
@@ -124,6 +138,10 @@ prenda del mismo vendedor, y reutiliza la que ya existe si vuelve a escribir sob
 
 - **Errores:** `404 Conversacion no encontrada` si el `:id` no existe, y
   `403 No participas en esta conversación` si el usuario no es comprador ni vendedor de ese hilo.
+
+**Efecto secundario:** la consulta marca como leídos los mensajes recibidos de ese hilo
+(`leido_en` con fecha), que es lo que apaga el punto de "no leído" de la bandeja. Los mensajes
+propios quedan como estaban.
 
 ---
 
