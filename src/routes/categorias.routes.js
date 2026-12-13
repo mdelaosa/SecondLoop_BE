@@ -7,11 +7,9 @@ import { authToken } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
-// Rutas públicas
 router.get('/', getAll);
 router.get('/:idCategoria', checkId, getById);
 
-// Rutas privadas (Solo ADMINISTRADOR)
 router.post('/', authToken, checkRol(['ADMINISTRADOR']), validarCategoria, create);
 router.put('/:idCategoria', authToken, checkRol(['ADMINISTRADOR']), checkId, validarCategoria, edit);
 router.delete('/:idCategoria', authToken, checkRol(['ADMINISTRADOR']), checkId, remove);

@@ -45,6 +45,8 @@ Antes de empezar, asegúrate de tener instalado en tu equipo:
   ```text
   second_loop_be/
   ├── node_modules/              <-- (Ignorado en Git) Librerías instaladas
+  ├── public/
+  │   ├── images/                <-- Imagenes subidas desde el front
   ├── src/
   │   ├── config/
   │   │   └── db.js              <-- Conexión a la base de datos MySQL (Pool de conexiones)
@@ -68,7 +70,6 @@ Antes de empezar, asegúrate de tener instalado en tu equipo:
 
    Nota: Los archivos .gitkeep dentro de las carpetas se pueden borrar
   ```
-
 
 5. **Crea la base de datos local (`second_loop_db`):**
    * Abre **MySQL Workbench** y conéctate a tu servidor local.
@@ -100,6 +101,22 @@ El servidor escuchará por el puerto definido en la variable PORT del fichero de
   1. Actualiza tu rama `develop` local (`git checkout develop` y `git pull origin develop`).
   2. Crea una rama nueva (`git checkout -b feature/nombre-de-tu-tarea`).
   3. Sube tus cambios y abre un **Pull Request apuntando siempre hacia `develop`**.
+
+---
+
+## Endpoints de la API
+
+Todas las rutas tienen como prefijo base `/api`. Haz clic en cada módulo para consultar el detalle de sus endpoints, cabeceras, parámetros y ejemplos de respuesta:
+
+| Módulo | Descripción | Documentación |
+| :--- | :--- | :--- |
+| **Auth** | Registro e inicio de sesión (JWT). | [Ver endpoints](./README_auth.md) |
+| **Usuarios y Valoraciones** | Gestión de perfil de usuarios y valoraciones. | [Ver endpoints](./README_usuarios.md) |
+| **Categorías** | Consulta y administración del catálogo de categorías. | [Ver endpoints](./README_categorias.md) |
+| **Artículos** | Publicación, filtros, estados, galería de fotos y favoritos. | [Ver endpoints](./README_articulos.md) |
+| **Reportes y Moderación** | Denuncias de contenido y acciones de moderación. | [Ver endpoints](./README_reportes.md) |
+| **Conversaciones y notificaciones** | Conversaciones entre usuarios y notificaciones. | [Ver endpoints](./README_conversaciones.md) |
+| **Estadísticas (Admin)** | Métricas globales, salud de la comunidad y gráfica semestral. | [Ver endpoints](./README_estadisticas.md) |
 
 ---
 

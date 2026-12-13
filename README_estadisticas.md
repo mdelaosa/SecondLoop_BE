@@ -29,3 +29,7 @@
   ]
 }
 ```
+
+---
+
+[⬅️ Volver al índice principal](./README.md)
