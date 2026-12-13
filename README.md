@@ -15,11 +15,11 @@ Antes de empezar, asegúrate de tener instalado en tu equipo:
 
 ## 🚀 Instalación y configuración inicial
 
-1. **Clona el repositorio y muévete a la rama de desarrollo (develop):**
+1. **Clona el repositorio y muévete a la rama final (main):**
    ```bash
    git clone https://github.com/mdelaosa/SecondLoop_BE.git second_loop_be
    cd second_loop_be
-   git checkout develop
+   git checkout main
    ```
 
 2. **Instala las dependencias del proyecto:**
