@@ -191,3 +191,7 @@ Authorization: {{token}}
 ### GET Listar mis artículos publicados favoritos (Privado - Propietario)
 GET {{baseUrl}}/api/articulos/favoritos
 Authorization: {{token}}
+
+### Comprar un artículo (usuario autenticado, no propietario). 409 si ya no está PUBLICADO.
+POST {{baseUrl}}/api/articulos/1/comprar
+Authorization: {{token}}

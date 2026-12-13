@@ -171,6 +171,18 @@ const updateEstadoById = async (idArticulo, { estado, comprador_id = null }) => 
     return result;
 };
 
+// Marca el artículo como VENDIDO al comprador indicado.
+// El WHERE estado = 'PUBLICADO' hace la compra atómica: si dos usuarios compran a la vez,
+// solo uno actualiza la fila (affectedRows = 1) y el otro recibe 0.
+
+const comprarById = async (idArticulo, compradorId) => {
+    const [result] = await db.execute(
+        "UPDATE articulos SET estado = 'VENDIDO', comprador_id = ?, vendido_en = NOW() WHERE id = ? AND estado = 'PUBLICADO'",
+        [compradorId, idArticulo]
+    );
+    return result;
+};
+
 //Elimina un artículo por ID
 
 const deleteById = async (idArticulo) => {
@@ -252,4 +264,4 @@ const conmutaFavorito = async (usuarioId, idArticulo) => {
     }
 };
 
-export { selectAll, selectById, selectPropios, insert, updateById, updateEstadoById, deleteById, selectFotosByArticulo, insertFotos, deleteFotoById, selectFavoritosByUsuario, conmutaFavorito};
+export { selectAll, selectById, selectPropios, insert, updateById, updateEstadoById, comprarById, deleteById, selectFotosByArticulo, insertFotos, deleteFotoById, selectFavoritosByUsuario, conmutaFavorito};

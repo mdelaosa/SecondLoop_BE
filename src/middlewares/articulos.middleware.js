@@ -43,6 +43,22 @@ const checkPropietario = (req, res, next) => {
     next();
 };
 
+// Comprueba que el usuario pueda comprar el artículo: rol USUARIO, no es el vendedor
+// y el artículo está PUBLICADO.
+
+const checkPuedeComprar = (req, res, next) => {
+    if (req.usuario.rol !== ROLES.USUARIO) {
+        return res.status(403).json({ message: 'Solo los usuarios pueden comprar artículos.' });
+    }
+    if (req.articulo.vendedor_id === req.usuario.id) {
+        return res.status(403).json({ message: 'No puedes comprar tu propio artículo.' });
+    }
+    if (req.articulo.estado !== ESTADO_ARTICULO.PUBLICADO) {
+        return res.status(409).json({ message: 'Este artículo ya no está disponible.' });
+    }
+    next();
+};
+
 //Comprueba que el usuario sea el propietario o tenga rol MODERADOR / ADMINISTRADOR
 
 const checkPropietarioAdminMod = (req, res, next) => {
@@ -174,4 +190,4 @@ const validarFotos = (req, res, next) => {
 };
 
 
-export { checkId, checkPropietario, checkPropietarioAdminMod, validarArticulo, validarEstadoArticulo, validarFotos };
+export { checkId, checkPropietario, checkPropietarioAdminMod, validarArticulo, validarEstadoArticulo, validarFotos, checkPuedeComprar };
