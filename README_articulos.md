@@ -18,7 +18,7 @@
 - **URL:** `/api/articulos/:idArticulo`
 - **Headers:** No requiere *(Público)*
 - **Body:** Ninguno
-- **Response (`200 OK`):** Objeto con todos los detalles del artículo, los datos del vendedor y el array `fotos`.
+- **Response (`200 OK`):** Objeto con los detalles del artículo, los datos del vendedor y el array `fotos`. No incluye la identidad del comprador.
 
 ### Recuperar todos los artículos propios (con filtro de estado opcional)
 - **Method:** `GET`
@@ -27,6 +27,13 @@
 - **Query Param opcional:** `?estado=`.
 - **Body:** Ninguno
 - **Response (`200 OK`):** Array de objetos con los artículos propios en cualquier estado o en el estado filtrado.
+
+### Recuperar los artículos comprados
+- **Method:** `GET`
+- **URL:** `/api/articulos/comprados`
+- **Headers:** `Authorization: <TOKEN>`
+- **Body:** Ninguno
+- **Response (`200 OK`):** Array de artículos y sus fotos cuyo comprador es el usuario autenticado, ordenados por fecha de venta descendente. No permite consultar las compras de otro usuario.
 
 ### Crear un nuevo artículo
 - **Method:** `POST`

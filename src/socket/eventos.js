@@ -7,4 +7,6 @@ export const EVENTOS = {
     MENSAJE: 'mensaje:nuevo',
     // Avisa que el usuario acaba de leer un hilo, para que la campanita se actualice sola.
     NOTIFICACIONES_LEIDAS: 'notificaciones:leidas',
+    // Hay una notificación nueva para el usuario (p. ej. le han comprado un artículo).
+    NOTIFICACION_NUEVA: 'notificacion:nueva',
 };

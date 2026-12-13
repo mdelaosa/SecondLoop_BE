@@ -91,6 +91,14 @@ Antes de empezar, asegúrate de tener instalado en tu equipo:
   ```
 El servidor escuchará por el puerto definido en la variable PORT del fichero de entorno y por defecto en `http://localhost:3000`.
 
+### Mensajes sin leer
+
+`GET /api/conversaciones` incluye `ultimo_mensaje_sin_leer` en cada conversación: es
+1 solo si el último mensaje lo envió otra persona y sigue sin leer; en caso contrario es 0.
+Al consultar `GET /api/conversaciones/:id/mensajes`, los mensajes recibidos de ese hilo
+se marcan como leídos, pero no los enviados por el propio usuario. Marcar una
+notificación como leída no cambia el estado de los mensajes.
+
 ---
 
 ## 🌿 Flujo de trabajo en Git (Equipo)
