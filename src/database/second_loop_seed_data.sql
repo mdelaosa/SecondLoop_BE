@@ -39,51 +39,51 @@ INSERT INTO articulos
 estado_conservacion, estado, categoria_id, vendedor_id, comprador_id,
 publicado_en, vendido_en)
 VALUES
-('Camiseta Nike Negra','Camiseta deportiva talla M',20.00,'M','UNISEX','Nike','COMO_NUEVO','EN_REVISION',1,1,NULL,'2026-07-10 10:15:00',NULL),
-('Jeans Levis 501','Vaquero clasico azul',35.00,'L','H','Levis','BUEN_ESTADO','PUBLICADO',2,2,NULL,'2026-07-24 16:40:00',NULL),
-('Adidas Running','Zapatillas deportivas blancas',50.00,'UNICA','UNISEX','Adidas','NUEVO','PUBLICADO',3,3,NULL,'2026-08-08 11:20:00',NULL),
-('Chaqueta Zara','Ideal para invierno',40.00,'M','M','Zara','COMO_NUEVO','PUBLICADO',4,4,NULL,'2026-08-21 18:05:00',NULL),
+('Camiseta Nike Negra','Camiseta deportiva talla M',20.00,'M','UNISEX','Nike','COMO_NUEVO','EN_REVISION',1,3,NULL,'2026-07-10 10:15:00',NULL),
+('Jeans Levis 501','Vaquero clasico azul',35.00,'L','H','Levis','BUEN_ESTADO','PUBLICADO',2,4,NULL,'2026-07-24 16:40:00',NULL),
+('Adidas Running','Zapatillas deportivas blancas numero 40',50.00,'UNICA','UNISEX','Adidas','NUEVO','PUBLICADO',3,3,NULL,'2026-08-08 11:20:00',NULL),
+('Chaqueta Zara','Ideal para invierno',40.00,'M','H','Zara','COMO_NUEVO','PUBLICADO',4,4,NULL,'2026-08-21 18:05:00',NULL),
 ('Sudadera Puma','Color gris oscuro',25.00,'L','UNISEX','Puma','BUEN_ESTADO','PUBLICADO',5,5,NULL,'2026-09-05 09:50:00',NULL),
 
-('Camiseta Vans','Color vino talla M',18.00,'M','UNISEX','Vans','BUEN_ESTADO','PUBLICADO',1,1,NULL,'2026-09-19 14:30:00',NULL),
-('Pantalon Pull&Bear','Slim fit negro',22.00,'M','H','Pull&Bear','COMO_NUEVO','PUBLICADO',2,2,NULL,'2026-10-04 12:10:00',NULL),
-('Converse Chuck Taylor','Clasicos negros',38.00,'UNICA','UNISEX','Converse','BUEN_ESTADO','PUBLICADO',3,3,NULL,'2026-10-18 19:00:00',NULL),
+('Camiseta Vans','Color vino talla M',18.00,'M','UNISEX','Vans','BUEN_ESTADO','PUBLICADO',1,3,NULL,'2026-09-19 14:30:00',NULL),
+('Pantalon Pull&Bear','Slim fit negro',22.00,'M','H','Pull&Bear','COMO_NUEVO','PUBLICADO',2,4,NULL,'2026-10-04 12:10:00',NULL),
+('Converse Chuck Taylor','Clasicos negros numero 40',38.00,'UNICA','UNISEX','Converse','BUEN_ESTADO','PUBLICADO',3,3,NULL,'2026-10-18 19:00:00',NULL),
 ('Chaqueta Denim','Mezclilla azul vintage',30.00,'L','UNISEX','Levis','ACEPTABLE','PUBLICADO',4,4,NULL,'2026-11-03 13:25:00',NULL),
 ('Sudadera Champion','Oversize azul',28.00,'XL','UNISEX','Champion','COMO_NUEVO','PUBLICADO',5,5,NULL,'2026-11-16 17:45:00',NULL),
 
-('Camiseta Adidas','Training mujer',19.00,'S','M','Adidas','NUEVO','PUBLICADO',1,1,NULL,'2026-11-28 11:00:00',NULL),
-('Jeans Bershka','Skinny fit',16.00,'S','M','Bershka','BUEN_ESTADO','PUBLICADO',2,2,NULL,'2026-12-03 15:20:00',NULL),
-('Nike Air Max','Seminuevos',70.00,'UNICA','UNISEX','Nike','COMO_NUEVO','PUBLICADO',3,3,NULL,'2026-12-07 18:10:00',NULL),
+('Camiseta Adidas','Training mujer',19.00,'S','M','Adidas','NUEVO','PUBLICADO',1,3,NULL,'2026-11-28 11:00:00',NULL),
+('Jeans Bershka','Skinny fit',16.00,'S','M','Bershka','BUEN_ESTADO','PUBLICADO',2,4,NULL,'2026-12-03 15:20:00',NULL),
+('Nike Air Max','Seminuevos numero 40',70.00,'UNICA','UNISEX','Nike','COMO_NUEVO','PUBLICADO',3,3,NULL,'2026-12-07 18:10:00',NULL),
 
-('North Face Rain','Impermeable negra',85.00,'XL','UNISEX','North Face','BUEN_ESTADO','VENDIDO',4,4,2,'2026-07-05 09:30:00','2026-07-20 18:00:00'),
+('North Face Rain','Impermeable negra',85.00,'XL','UNISEX','North Face','BUEN_ESTADO','VENDIDO',4,4,5,'2026-07-05 09:30:00','2026-07-20 18:00:00'),
 ('Sudadera Reebok','Azul marino',20.00,'M','UNISEX','Reebok','ACEPTABLE','VENDIDO',5,5,3,'2026-08-03 12:00:00','2026-08-19 16:15:00'),
-('Polo Lacoste','Original verde',45.00,'M','H','Lacoste','COMO_NUEVO','VENDIDO',9,1,5,'2026-09-02 10:45:00','2026-09-22 19:30:00'),
-('Vestido Mango','Rojo elegante',30.00,'S','M','Mango','BUEN_ESTADO','VENDIDO',7,2,1,'2026-10-06 14:00:00','2026-10-25 11:50:00'),
-('Botines Zara','Cuero negro',42.00,'UNICA','M','Zara','COMO_NUEVO','VENDIDO',3,3,2,'2026-11-04 16:20:00','2026-11-21 13:10:00'),
+('Polo Lacoste','Original verde',45.00,'M','H','Lacoste','COMO_NUEVO','VENDIDO',9,3,5,'2026-09-02 10:45:00','2026-09-22 19:30:00'),
+('Vestido Mango','Rojo elegante',30.00,'S','M','Mango','BUEN_ESTADO','VENDIDO',7,4,3,'2026-10-06 14:00:00','2026-10-25 11:50:00'),
+('Botines Zara','Cuero negro',42.00,'UNICA','M','Zara','COMO_NUEVO','VENDIDO',3,3,4,'2026-11-04 16:20:00','2026-11-21 13:10:00'),
 ('Traje Hugo Boss','Traje formal negro',90.00,'XL','H','Hugo Boss','ACEPTABLE','VENDIDO',9,4,3,'2026-11-25 11:30:00','2026-12-05 17:40:00'),
 
 ('Chaqueta Vintage 90s','Coleccion retro',25.00,'L','UNISEX','Vintage','BUEN_ESTADO','RETIRADO',10,5,NULL,'2026-11-22 10:00:00',NULL),
 ('Abrigo Plumón','Abrigo plumón beige',50.00,'S','M','Zara','NUEVO','PUBLICADO',4,4,NULL,'2026-12-13 11:00:00',NULL);
 
 INSERT INTO conversaciones (articulo_id, comprador_id, vendedor_id) VALUES
-(1,2,1),
-(2,3,2),
+(1,4,3),
+(2,3,4),
 (3,4,3),
 (4,5,4),
-(5,1,5),
-(6,3,1),
-(7,4,2),
+(5,3,5),
+(6,3,4),
+(7,4,3),
 (8,5,3),
-(9,1,4),
-(10,2,5),
-(11,4,1),
-(12,5,2),
-(13,1,3),
-(14,2,4),
+(9,5,4),
+(10,4,5),
+(11,4,3),
+(12,5,4),
+(13,5,3),
+(14,3,4),
 (15,3,5),
-(16,5,1),
-(17,1,2),
-(18,2,3),
+(16,5,3),
+(17,3,4),
+(18,4,3),
 (19,3,4),
 (20,4,5);
 
@@ -139,11 +139,11 @@ INSERT INTO fotos (imagen, articulo_id) VALUES
 
 INSERT INTO mensajes (mensaje, conversacion_id, emisor_id) VALUES
 
-('Hola, sigue disponible?',1,2),
-('Si, aun esta disponible',1,1),
+('Hola, sigue disponible?',1,4),
+('Si, aun esta disponible',1,3),
 
 ('Me interesa el articulo',2,3),
-('Perfecto, sigue en venta',2,2),
+('Perfecto, sigue en venta',2,4),
 
 ('Lo puedes enviar?',3,4),
 ('Claro que si',3,3),
@@ -151,46 +151,46 @@ INSERT INTO mensajes (mensaje, conversacion_id, emisor_id) VALUES
 ('Aceptas cambios?',4,5),
 ('Depende de la oferta',4,4),
 
-('Todavia lo tienes?',5,1),
+('Todavia lo tienes?',5,3),
 ('Si, disponible',5,5),
 
 ('Precio negociable?',6,3),
-('Un poco solamente',6,1),
+('Un poco solamente',6,4),
 
 ('Lo entregas hoy?',7,4),
-('Podria ser mañana',7,2),
+('Podria ser mañana',7,3),
 
 ('Me gusta bastante',8,5),
 ('Gracias por tu interes',8,3),
 
-('Incluye accesorios?',9,1),
+('Incluye accesorios?',9,5),
 ('Solo lo que aparece en fotos',9,4),
 
-('Puedes rebajarlo?',10,2),
+('Puedes rebajarlo?',10,4),
 ('Te puedo bajar 5 euros',10,5),
 
 ('Reservamelo',11,4),
-('Vale, reservado',11,1),
+('Vale, reservado',11,3),
 
 ('Que talla es?',12,5),
-('Talla S',12,2),
+('Talla S',12,4),
 
-('Tiene defectos?',13,1),
+('Tiene defectos?',13,5),
 ('Ninguno relevante',13,3),
 
-('Sigue anunciado?',14,2),
+('Sigue anunciado?',14,3),
 ('Si',14,4),
 
 ('Envias fuera de ciudad?',15,3),
 ('Sin problema',15,5),
 
 ('Cuando podriamos quedar?',16,5),
-('El fin de semana',16,1),
+('El fin de semana',16,3),
 
-('Aceptas transferencia?',17,1),
-('Si acepto',17,2),
+('Aceptas transferencia?',17,3),
+('Si acepto',17,4),
 
-('Puedes mandar mas fotos?',18,2),
+('Puedes mandar mas fotos?',18,4),
 ('Te las envio luego',18,3),
 
 ('Me interesa comprarlo',19,3),
@@ -232,26 +232,26 @@ VALUES
 INSERT INTO notificaciones
 (titulo,mensaje,usuario_id)
 VALUES
-('Bienvenido','Gracias por registrarte',1),
-('Bienvenido','Gracias por registrarte',2),
+('Bienvenido','Gracias por registrarte',3),
+('Bienvenido','Gracias por registrarte',4),
 ('Bienvenido','Gracias por registrarte',3),
 ('Bienvenido','Gracias por registrarte',4),
 ('Bienvenido','Gracias por registrarte',5),
 
-('Nuevo favorito','Han guardado tu articulo',1),
-('Nuevo favorito','Han guardado tu articulo',2),
+('Nuevo favorito','Han guardado tu articulo',3),
+('Nuevo favorito','Han guardado tu articulo',4),
 ('Nuevo favorito','Han guardado tu articulo',3),
 ('Nuevo favorito','Han guardado tu articulo',4),
 ('Nuevo favorito','Han guardado tu articulo',5),
 
-('Nuevo mensaje','Has recibido un mensaje',1),
-('Nuevo mensaje','Has recibido un mensaje',2),
+('Nuevo mensaje','Has recibido un mensaje',3),
+('Nuevo mensaje','Has recibido un mensaje',4),
 ('Nuevo mensaje','Has recibido un mensaje',3),
 ('Nuevo mensaje','Has recibido un mensaje',4),
 ('Nuevo mensaje','Has recibido un mensaje',5),
 
-('Oferta recibida','Revisa tu articulo',1),
-('Oferta recibida','Revisa tu articulo',2),
+('Oferta recibida','Revisa tu articulo',3),
+('Oferta recibida','Revisa tu articulo',4),
 ('Oferta recibida','Revisa tu articulo',3),
 ('Oferta recibida','Revisa tu articulo',4),
 ('Oferta recibida','Revisa tu articulo',5);
