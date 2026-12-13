@@ -1,6 +1,6 @@
 // Requests to test the API from VS Code (REST Client extension)
 @baseUrl = http://localhost:3000
-@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MSwiaWF0IjoxNzk3MTcwNzcwLCJleHAiOjE3OTcxODUxNzB9.1wXETvfbyKuvlwKxM91SQRRiDlIkWvXGwSYfRBRzxjo
+@token = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6MywiaWF0IjoxNzk3MTgyNjA3LCJleHAiOjE3OTcxOTcwMDd9.v-0-xcnEKLK222RcDXZWVwm4wP1a09IYB5misfIovYE
 ### ==========================================
 ### ARTICULOS
 ### ==========================================
@@ -160,5 +160,9 @@ GET {{baseUrl}}/api/articulos/favoritos
 Authorization: {{token}}
 
 ### Comprar un artículo (usuario autenticado, no propietario). 409 si ya no está PUBLICADO.
-POST {{baseUrl}}/api/articulos/1/comprar
+POST {{baseUrl}}/api/articulos/3/comprar
+Authorization: {{token}}
+
+### Get todos los artículos comprados por el usuario autenticado (Privado - Propietario)
+GET {{baseUrl}}/api/articulos/comprados
 Authorization: {{token}}
