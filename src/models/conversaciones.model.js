@@ -17,6 +17,11 @@ const obtenerConversaciones = async (id) => {
             a.titulo AS articulo_titulo,
             IF(c.comprador_id = ?, vendedor.username, comprador.username) AS interlocutor_username,
             MAX(m.enviado_en) AS ultimo_mensaje_en,
+            (SELECT f.imagen
+                FROM fotos f
+                WHERE f.articulo_id = c.articulo_id
+                ORDER BY f.id ASC
+                LIMIT 1) AS articulo_foto,
             COALESCE((
                 SELECT CASE WHEN ultimo.emisor_id <> ? AND ultimo.leido_en IS NULL THEN 1 ELSE 0 END
                 FROM mensajes ultimo
