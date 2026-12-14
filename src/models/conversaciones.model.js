@@ -15,6 +15,7 @@ const obtenerConversaciones = async (id) => {
     const [result] = await db.execute(
         `SELECT c.id, c.creado_en, c.articulo_id, c.comprador_id, c.vendedor_id,
             a.titulo AS articulo_titulo,
+            a.estado AS articulo_estado,
             IF(c.comprador_id = ?, vendedor.username, comprador.username) AS interlocutor_username,
             MAX(m.enviado_en) AS ultimo_mensaje_en,
             (SELECT f.imagen
@@ -35,7 +36,7 @@ const obtenerConversaciones = async (id) => {
         JOIN usuarios comprador ON comprador.id = c.comprador_id
         LEFT JOIN mensajes m ON m.conversacion_id = c.id
         WHERE c.comprador_id = ? OR c.vendedor_id = ?
-        GROUP BY c.id, c.creado_en, c.articulo_id, c.comprador_id, c.vendedor_id, a.titulo, interlocutor_username
+        GROUP BY c.id, c.creado_en, c.articulo_id, c.comprador_id, c.vendedor_id, a.titulo, a.estado, interlocutor_username
         ORDER BY ultimo_mensaje_en DESC, c.creado_en DESC`,
         [id, id, id, id]
     );

@@ -42,6 +42,7 @@ Si falta o no es válido, la respuesta es `401` con uno de estos mensajes:
       "vendedor_id": 1,
       "articulo_titulo": "Camiseta Nike Negra",
       "articulo_foto": "articulo5.jpg",
+      "articulo_estado": "PUBLICADO",
       "interlocutor_username": "anam",
       "ultimo_mensaje_en": "2026-12-10T10:35:00.000Z",
       "ultimo_mensaje_sin_leer": 1
@@ -61,6 +62,9 @@ el punto de "no leído" en la bandeja sin tener que abrir cada hilo.
 vendido, retirado o en revisión). Es lo que permite que la bandeja muestre la miniatura de una prenda
 que ya no está publicada; pedirla al catálogo no sirve para eso, porque el catálogo solo lista
 artículos publicados.
+
+`articulo_estado` es el estado del artículo (`PUBLICADO`, `VENDIDO`, `RETIRADO`, `EN_REVISION`,
+`BORRADOR`). La bandeja lo usa para avisar en la fila cuando la prenda ya no está disponible.
 
 ### Mensajes sin leer
 
